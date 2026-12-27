@@ -1,15 +1,18 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "psstlink",
-  "compatibility_date": "2025-04-01",
-  "compatibility_flags": ["nodejs_compat"],
-  "pages_build_output_dir": "dist",
-  "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "burnslip",
-      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
-      "migrations_dir": "migrations"
-    }
-  ]
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "psstlink",
+	"compatibility_date": "2025-04-01",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"pages_build_output_dir": "dist",
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "burnslip",
+			"database_id": "ace361c2-43d2-4b69-8b49-392189e9cb60",
+			"migrations_dir": "migrations",
+			"remote": true
+		}
+	]
 }
