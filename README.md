@@ -46,7 +46,7 @@ pnpm test
 
 ```bash
 pnpm deploy:pages
-pnpm wrangler pages secret put SERVER_PEPPER
+pnpm wrangler pages secret put SERVER_PEPPER --project-name=burnslip
 pnpm deploy:cleanup
 ```
 
@@ -59,8 +59,8 @@ Keep the Cleanup Worker’s D1 `database_id` identical to the Pages project bind
 - **“database … was not found” on Git deploy** — Assets upload, then Functions fail: the Pages project is almost always on a **different Cloudflare account** than where you ran `wrangler d1 create`. The D1 UUID is only valid in the account that owns it. Fix:
   1. In the dashboard (top-left account switcher), open **Workers & Pages → your Git-connected project** and note which account you’re in.
   2. Run `pnpm wrangler whoami` and `pnpm wrangler d1 list` locally — confirm the `burnslip` DB appears for **that same account**.
-  3. If they differ, either reconnect the repo to a project under the account that has D1 (this repo targets project **`psstlink`**, account id in `wrangler.jsonc`), or create a new D1 in the Git project’s account and update `database_id` in `wrangler.jsonc` + cleanup worker, then `pnpm db:migrate:remote`.
-  4. **Verify CLI deploy works:** `pnpm build && pnpm wrangler pages deploy dist --project-name=psstlink`. If that succeeds but Git fails, it’s an account / project mismatch, not bad config.
+  3. If they differ, either reconnect the repo to a project under the account that has D1 (Cloudflare Pages project name is **`burnslip`** — domains include psstlink.com), or create a new D1 in the Git project’s account and update `database_id` in `wrangler.jsonc` + cleanup worker, then `pnpm db:migrate:remote`.
+  4. **Verify CLI deploy works:** `pnpm deploy:pages`. If that succeeds but Git fails, it’s an account / project mismatch, not bad config.
 - **CI (GitHub Actions, etc.):** set `CLOUDFLARE_ACCOUNT_ID` and an API token with **D1 Edit** + **Pages Edit** for that account.
 - Do not put `remote: true` inside `d1_databases` in `wrangler.jsonc`; use `pnpm db:migrate:remote` for migrations.
 
