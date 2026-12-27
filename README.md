@@ -52,6 +52,13 @@ pnpm deploy:cleanup
 
 Keep the Cleanup Worker’s D1 `database_id` identical to the Pages project binding.
 
+### D1 / Pages deploy errors
+
+- **Binding name must be `DB`** — Nitro routes use `event.context.cloudflare.env.DB`. A binding named `burnslip` (or anything else) fails publish validation and breaks the API at runtime.
+- **`database_id`** must be the UUID from `pnpm wrangler d1 list` for the **same Cloudflare account** as the Pages project.
+- **CI (GitHub Actions, etc.):** set `CLOUDFLARE_ACCOUNT_ID` and an API token with **D1 Edit** + **Pages Edit** for that account. A token from another account causes *database was not found* even when the ID is correct locally.
+- Do not put `remote: true` inside `d1_databases` in `wrangler.jsonc`; use `pnpm db:migrate:remote` for migrations.
+
 ## AdSense (optional)
 
 Placeholders render until you set public env vars (build-time for Nuxt):
