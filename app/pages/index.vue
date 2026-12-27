@@ -2,7 +2,7 @@
 import { encryptSecretForUpload, generateLinkKey } from '~/utils/crypto'
 
 useSeoMeta({
-  title: 'BurnSlip — Drop a secret. Share the slip. Poof.',
+  title: 'PsstLink — Share a secret. One link, then gone.',
   robots: 'noindex, nofollow',
 })
 
@@ -37,7 +37,7 @@ async function onSubmit() {
   error.value = ''
   const trimmed = secret.value.trim()
   if (!trimmed) {
-    error.value = 'Paste something worth burning first.'
+    error.value = 'Paste something worth sharing before you hit send.'
     return
   }
 
@@ -66,14 +66,14 @@ async function onSubmit() {
 
     const origin = import.meta.client
       ? window.location.origin
-      : 'https://burnslip.com'
+      : 'https://psstlink.com'
     shareUrl.value = `${origin}/s/${id}#${linkKey}`
     expiresAt.value = exp
     createdWithPassphrase.value = Boolean(passphrase.value)
     secret.value = ''
     passphrase.value = ''
   } catch {
-    error.value = 'Could not create your slip. Try again in a moment.'
+    error.value = 'Could not create your link. Try again in a moment.'
   } finally {
     loading.value = false
   }
@@ -106,11 +106,11 @@ function reset() {
   <div class="space-y-8">
     <div class="space-y-3 text-center sm:text-left">
       <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">
-        Drop a secret. Share the slip. Poof.
+        Psst&hellip; here&rsquo;s a one-time link.
       </h1>
       <p class="text-ink-muted">
-        One-time links for passwords, API keys, and other stuff you shouldn't
-        leave in chat forever.
+        Whisper passwords, API keys, and other sensitive stuff — one link, one
+        view, no trail left in chat history.
       </p>
     </div>
 
@@ -119,7 +119,7 @@ function reset() {
       class="space-y-5 rounded-2xl border-2 border-ink bg-white p-6 shadow-[4px_4px_0_0_#16161D]"
     >
       <p class="font-medium">
-        Handle with care! This link works exactly once, then self-destructs.
+        Easy now — this link works once. After that, it deletes itself.
       </p>
       <p
         class="break-all rounded-lg border-2 border-ink/15 bg-canvas px-3 py-3 font-mono text-sm"
@@ -139,7 +139,7 @@ function reset() {
           class="rounded-lg border-2 border-ink bg-white px-5 py-2.5 font-semibold shadow-[2px_2px_0_0_#16161D] hover:bg-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame"
           @click="reset"
         >
-          Burn another secret
+          Share another psst
         </button>
       </div>
       <p class="text-sm text-ink-muted">
@@ -174,7 +174,7 @@ function reset() {
             for="expiration"
             class="h-12"
           >
-            Burn after
+            Link expires
           </motion-label>
           <select
             id="expiration"
@@ -198,7 +198,7 @@ function reset() {
           >
             <span>Passphrase</span>
             <span class="text-xs font-normal text-ink-muted">
-              Optional — for extra spicy paranoia
+              Optional — extra hush-hush
             </span>
           </motion-label>
           <motion-input-with-toggle
@@ -222,7 +222,7 @@ function reset() {
         :disabled="loading"
         class="w-full rounded-lg border-2 border-ink bg-flame px-5 py-3 font-bold text-white shadow-[3px_3px_0_0_#16161D] transition hover:bg-flame-dark disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-electric sm:w-auto"
       >
-        {{ loading ? 'Forging your slip…' : 'Create Burn Slip' }}
+        {{ loading ? 'Almost ready…' : 'Create psst link' }}
       </button>
     </form>
   </div>

@@ -1,8 +1,8 @@
-# BurnSlip
+# PsstLink
 
-Drop a secret. Share the slip. Poof.
+Psst… here's a one-time link.
 
-One-time, zero-account secret sharing on the edge — [burnslip.com](https://burnslip.com).
+Zero-account secret sharing on the edge — [psstlink.com](https://psstlink.com).
 
 ## Stack
 
@@ -21,7 +21,7 @@ cp .dev.vars.example .dev.vars   # set SERVER_PEPPER to 64+ hex chars (256-bit)
 Create D1 and update `database_id` in `wrangler.jsonc` and `workers/cleanup-expired/wrangler.cleanup.jsonc`:
 
 ```bash
-pnpm wrangler d1 create burnslip
+pnpm wrangler d1 create burnslip   # internal D1 name; binding id goes in wrangler files
 pnpm db:migrate:local
 ```
 
@@ -63,10 +63,10 @@ NUXT_PUBLIC_ADSENSE_SLOT_BANNER=1234567890   # horizontal (mobile / narrow)
 NUXT_PUBLIC_ADSENSE_SLOT_SIDEBAR=0987654321    # vertical (desktop side rails)
 ```
 
-Layout: sticky **160×600** rails on `lg+`, responsive banners above and below main content on smaller screens. AdSense may require removing `noindex` from pages you want indexed — adjust `useSeoMeta` / `nuxt.config` when you go live with ads.
+Layout: sticky **160×600** rail on `lg+`, responsive banner on smaller screens. AdSense may require removing `noindex` from pages you want indexed — adjust `useSeoMeta` / `nuxt.config` when you go live with ads.
 
 ## Security notes
 
 - Link keys live only in the URL `#fragment` (never sent to the server).
-- Slip rows are **hard-deleted** on reveal, expiry, or failed passphrase lockout.
-- No slip bodies, fragments, or passphrases are logged.
+- Rows are **hard-deleted** on reveal, expiry, or failed passphrase lockout.
+- No secrets, URL fragments, or passphrases are logged.

@@ -1,5 +1,5 @@
 import type { H3Event } from 'h3'
-import type { BurnslipEnv } from '../../types/cloudflare-env'
+import type { PsstlinkEnv } from '../../types/cloudflare-env'
 import { generateSlipId } from '../../shared/crypto/client-crypto'
 
 export const SLIP_EXPIRATION_SECONDS = {
@@ -16,7 +16,7 @@ export type SlipExpirationPreset = keyof typeof SLIP_EXPIRATION_SECONDS
 export const DEFAULT_EXPIRATION: SlipExpirationPreset = '1h'
 export const MAX_CIPHERTEXT_BYTES = 64 * 1024
 
-export function getCloudflareEnv(event: H3Event): BurnslipEnv {
+export function getCloudflareEnv(event: H3Event): PsstlinkEnv {
   const env = event.context.cloudflare?.env
   if (!env?.DB || !env.SERVER_PEPPER) {
     throw createError({

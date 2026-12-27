@@ -8,7 +8,7 @@ const route = useRoute()
 const slipId = computed(() => String(route.params.id ?? ''))
 
 useSeoMeta({
-  title: 'Open Burn Slip',
+  title: 'Open psst link — PsstLink',
   robots: 'noindex, nofollow',
 })
 
@@ -140,7 +140,7 @@ async function copySecret() {
   <div class="space-y-6">
     <motion-state-panel
       v-if="state === 'loading'"
-      title="Checking the slip…"
+      title="Checking your link…"
     />
 
     <motion-state-panel
@@ -154,10 +154,10 @@ async function copySecret() {
 
     <motion-state-panel
       v-else-if="state === 'gone' || state === 'burned-attempts'"
-      title="Nothing but ashes here"
+      title="This link went quiet"
       tone="muted"
     >
-      This slip was already opened, expired, or never existed.
+      Already opened, expired, or never existed — nothing to see here.
     </motion-state-panel>
 
     <div
@@ -165,10 +165,10 @@ async function copySecret() {
       class="space-y-5 rounded-2xl border-2 border-ink bg-white p-6 shadow-[4px_4px_0_0_#16161D]"
     >
       <h1 class="text-2xl font-bold">
-        Someone sent you a Burn Slip
+        Someone sent you a psst link
       </h1>
       <p class="text-ink-muted">
-        Ready to open it? Once revealed, it vanishes forever.
+        Ready to peek? It opens once, then we delete it for good.
       </p>
       <p class="text-sm text-indigo-electric">
         Expires {{ expiresLabel }}
@@ -198,7 +198,7 @@ async function copySecret() {
         class="w-full rounded-lg border-2 border-ink bg-indigo-electric px-5 py-3 font-bold text-white shadow-[3px_3px_0_0_#16161D] transition hover:bg-indigo-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame sm:w-auto"
         @click="revealAndBurn"
       >
-        Reveal &amp; Burn
+        Open link
       </button>
     </div>
 
@@ -210,7 +210,7 @@ async function copySecret() {
         title="Gone from our servers"
         tone="success"
       >
-        This slip was permanently deleted. It won't open again.
+        This link was permanently deleted. It won&rsquo;t open again.
       </motion-state-panel>
 
       <motion-field>
