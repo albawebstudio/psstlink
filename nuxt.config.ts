@@ -1,5 +1,8 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import tailwindcss from '@tailwindcss/vite'
+import { createContentSecurityPolicy } from './security/content-security-policy'
+
+const isDev = process.env.NODE_ENV === 'development'
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
@@ -24,18 +27,22 @@ export default defineNuxtConfig({
     },
   },
   security: {
+    nonce: true,
     headers: {
-      contentSecurityPolicy: false,
+      contentSecurityPolicy: createContentSecurityPolicy(isDev),
       crossOriginEmbedderPolicy: false,
+      crossOriginResourcePolicy: 'same-site',
+      referrerPolicy: 'no-referrer',
+      xContentTypeOptions: 'nosniff',
+      xFrameOptions: 'DENY',
     },
     rateLimiter: false,
+    xssValidator: false,
   },
   routeRules: {
     '/**': {
       headers: {
         'Cache-Control': 'no-store, no-cache, must-revalidate, max-age=0',
-        'Referrer-Policy': 'no-referrer',
-        'X-Content-Type-Options': 'nosniff',
       },
     },
   },

@@ -77,6 +77,12 @@ NUXT_PUBLIC_ADSENSE_SLOT_SIDEBAR=0987654321    # vertical (desktop side rails)
 
 Layout: sticky **160×600** rail on `lg+`, responsive banner on smaller screens. AdSense may require removing `noindex` from pages you want indexed — adjust `useSeoMeta` / `nuxt.config` when you go live with ads.
 
+## Content-Security-Policy
+
+`nuxt-security` serves a nonce-based CSP from `security/content-security-policy.ts` (enabled in `nuxt.config.ts`). It allows **`'self'`**, **Google Fonts**, and **AdSense** hosts; blocks `object-src`, `script-src-attr`, and framing (`frame-ancestors 'none'`). COEP stays off so AdSense iframes work.
+
+To test after deploy: browser devtools → Network → document response → `Content-Security-Policy`. If AdSense is blocked, check the console for violating URLs and add the host to the matching directive in `security/content-security-policy.ts`.
+
 ## Security notes
 
 - Link keys live only in the URL `#fragment` (never sent to the server).
