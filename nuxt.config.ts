@@ -42,7 +42,13 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: 'en' },
-      meta: [{ name: 'robots', content: 'noindex, nofollow' }],
+      meta: [
+        { name: 'robots', content: 'noindex, nofollow' },
+        {
+          name: 'google-adsense-account',
+          content: 'ca-pub-8997834926895804',
+        },
+      ],
       link: [
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         {
