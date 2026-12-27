@@ -56,7 +56,12 @@ Keep the Cleanup Worker’s D1 `database_id` identical to the Pages project bind
 
 - **Binding name must be `DB`** — Nitro routes use `event.context.cloudflare.env.DB`. A binding named `burnslip` (or anything else) fails publish validation and breaks the API at runtime.
 - **`database_id`** must be the UUID from `pnpm wrangler d1 list` for the **same Cloudflare account** as the Pages project.
-- **CI (GitHub Actions, etc.):** set `CLOUDFLARE_ACCOUNT_ID` and an API token with **D1 Edit** + **Pages Edit** for that account. A token from another account causes *database was not found* even when the ID is correct locally.
+- **“database … was not found” on Git deploy** — Assets upload, then Functions fail: the Pages project is almost always on a **different Cloudflare account** than where you ran `wrangler d1 create`. The D1 UUID is only valid in the account that owns it. Fix:
+  1. In the dashboard (top-left account switcher), open **Workers & Pages → your Git-connected project** and note which account you’re in.
+  2. Run `pnpm wrangler whoami` and `pnpm wrangler d1 list` locally — confirm the `burnslip` DB appears for **that same account**.
+  3. If they differ, either reconnect the repo to a project under the account that has D1 (this repo targets project **`psstlink`**, account id in `wrangler.jsonc`), or create a new D1 in the Git project’s account and update `database_id` in `wrangler.jsonc` + cleanup worker, then `pnpm db:migrate:remote`.
+  4. **Verify CLI deploy works:** `pnpm build && pnpm wrangler pages deploy dist --project-name=psstlink`. If that succeeds but Git fails, it’s an account / project mismatch, not bad config.
+- **CI (GitHub Actions, etc.):** set `CLOUDFLARE_ACCOUNT_ID` and an API token with **D1 Edit** + **Pages Edit** for that account.
 - Do not put `remote: true` inside `d1_databases` in `wrangler.jsonc`; use `pnpm db:migrate:remote` for migrations.
 
 ## AdSense (optional)

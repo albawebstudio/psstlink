@@ -2,13 +2,15 @@
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "psstlink",
 	"compatibility_date": "2025-04-01",
-	"compatibility_flags": ["nodejs_compat"],
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
 	"pages_build_output_dir": "dist",
 	"d1_databases": [
 		{
-			"binding": "DB",
+			"binding": "burnslip",
 			"database_name": "burnslip",
-			"database_id": "ace361c2-43d2-4b69-8b49-392189e9cb60",
+			"database_id": "dca93cb9-6c3e-4abf-bf84-f8a6c5c1cc02",
 			"migrations_dir": "migrations"
 		}
 	]
