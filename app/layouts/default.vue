@@ -1,0 +1,50 @@
+<template>
+  <div>
+    <header class="border-b-2 border-ink/10 bg-canvas/95 backdrop-blur-sm">
+      <div
+        class="mx-auto flex max-w-6xl items-center gap-3 px-4 py-5 sm:px-6"
+      >
+        <NuxtLink
+          to="/"
+          class="group flex items-center gap-2 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-flame"
+        >
+          <span
+            class="flex h-9 w-9 items-center justify-center rounded-lg bg-flame text-lg shadow-[2px_2px_0_0_#16161D]"
+            aria-hidden="true"
+          >🔥</span>
+          <span class="text-lg font-bold tracking-tight group-hover:text-flame">
+            BurnSlip
+          </span>
+        </NuxtLink>
+      </div>
+    </header>
+
+    <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+      <div
+        class="flex flex-col items-center gap-8 lg:flex-row lg:items-start lg:justify-center lg:gap-12"
+      >
+        <main class="w-full min-w-0 max-w-xl flex-1 space-y-8 lg:flex-none">
+          <div class="flex justify-center lg:hidden">
+            <adsense-slot
+              variant="banner"
+              class="w-full"
+            />
+          </div>
+          <slot />
+        </main>
+
+        <aside class="hidden w-[160px] shrink-0 lg:block">
+          <div class="sticky top-8">
+            <adsense-slot variant="sidebar" />
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <footer
+      class="mx-auto max-w-6xl px-4 pb-10 text-center text-sm text-ink-muted"
+    >
+      One view. Then poof. No accounts, no sign-ups — ads help keep the lights on.
+    </footer>
+  </div>
+</template>

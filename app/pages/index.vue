@@ -1,0 +1,229 @@
+<script setup lang="ts">
+import { encryptSecretForUpload, generateLinkKey } from '~/utils/crypto'
+
+useSeoMeta({
+  title: 'BurnSlip — Drop a secret. Share the slip. Poof.',
+  robots: 'noindex, nofollow',
+})
+
+const secret = ref('')
+const expiration = ref('1h')
+const passphrase = ref('')
+const showPassphrase = ref(false)
+const loading = ref(false)
+const error = ref('')
+const shareUrl = ref('')
+const expiresAt = ref(0)
+const createdWithPassphrase = ref(false)
+
+const expirationOptions = [
+  { value: '30m', label: '30 minutes' },
+  { value: '1h', label: '1 hour' },
+  { value: '4h', label: '4 hours' },
+  { value: '1d', label: '1 day' },
+  { value: '3d', label: '3 days' },
+  { value: '7d', label: '7 days' },
+]
+
+const copied = ref(false)
+let copyTimer: ReturnType<typeof setTimeout> | undefined
+
+const expiresLabel = computed(() => {
+  if (!expiresAt.value) return ''
+  return new Date(expiresAt.value * 1000).toLocaleString()
+})
+
+async function onSubmit() {
+  error.value = ''
+  const trimmed = secret.value.trim()
+  if (!trimmed) {
+    error.value = 'Paste something worth burning first.'
+    return
+  }
+
+  loading.value = true
+  try {
+    const linkKey = generateLinkKey()
+    const encrypted = await encryptSecretForUpload(
+      trimmed,
+      linkKey,
+      passphrase.value || undefined,
+    )
+
+    const { id, expiresAt: exp } = await $fetch<{ id: string; expiresAt: number }>(
+      '/api/slips',
+      {
+        method: 'POST',
+        body: {
+          ciphertext: encrypted.ciphertext,
+          clientIv: encrypted.clientIv,
+          kdfSalt: encrypted.kdfSalt,
+          passphraseVerifier: encrypted.passphraseVerifier,
+          expiration: expiration.value,
+        },
+      },
+    )
+
+    const origin = import.meta.client
+      ? window.location.origin
+      : 'https://burnslip.com'
+    shareUrl.value = `${origin}/s/${id}#${linkKey}`
+    expiresAt.value = exp
+    createdWithPassphrase.value = Boolean(passphrase.value)
+    secret.value = ''
+    passphrase.value = ''
+  } catch {
+    error.value = 'Could not create your slip. Try again in a moment.'
+  } finally {
+    loading.value = false
+  }
+}
+
+async function copyLink() {
+  if (!shareUrl.value || !import.meta.client) return
+  try {
+    await navigator.clipboard.writeText(shareUrl.value)
+    copied.value = true
+    clearTimeout(copyTimer)
+    copyTimer = setTimeout(() => {
+      copied.value = false
+    }, 2000)
+  } catch {
+    error.value = 'Copy failed — select the link and copy manually.'
+  }
+}
+
+function reset() {
+  shareUrl.value = ''
+  expiresAt.value = 0
+  createdWithPassphrase.value = false
+  error.value = ''
+  copied.value = false
+}
+</script>
+
+<template>
+  <div class="space-y-8">
+    <div class="space-y-3 text-center sm:text-left">
+      <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">
+        Drop a secret. Share the slip. Poof.
+      </h1>
+      <p class="text-ink-muted">
+        One-time links for passwords, API keys, and other stuff you shouldn't
+        leave in chat forever.
+      </p>
+    </div>
+
+    <div
+      v-if="shareUrl"
+      class="space-y-5 rounded-2xl border-2 border-ink bg-white p-6 shadow-[4px_4px_0_0_#16161D]"
+    >
+      <p class="font-medium">
+        Handle with care! This link works exactly once, then self-destructs.
+      </p>
+      <p
+        class="break-all rounded-lg border-2 border-ink/15 bg-canvas px-3 py-3 font-mono text-sm"
+      >
+        {{ shareUrl }}
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <button
+          type="button"
+          class="rounded-lg border-2 border-ink bg-flame px-5 py-2.5 font-bold text-white shadow-[2px_2px_0_0_#16161D] transition hover:bg-flame-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-electric"
+          @click="copyLink"
+        >
+          {{ copied ? 'Copied!' : 'Copy link' }}
+        </button>
+        <button
+          type="button"
+          class="rounded-lg border-2 border-ink bg-white px-5 py-2.5 font-semibold shadow-[2px_2px_0_0_#16161D] hover:bg-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame"
+          @click="reset"
+        >
+          Burn another secret
+        </button>
+      </div>
+      <p class="text-sm text-ink-muted">
+        Expires {{ expiresLabel }}
+        <span v-if="createdWithPassphrase">
+          · Passphrase required to open
+        </span>
+      </p>
+    </div>
+
+    <form
+      v-else
+      class="space-y-5 rounded-2xl border-2 border-ink bg-white p-6 shadow-[4px_4px_0_0_#16161D]"
+      @submit.prevent="onSubmit"
+    >
+      <motion-label for="secret">
+        Your secret
+      </motion-label>
+      <textarea
+        id="secret"
+        v-model="secret"
+        rows="8"
+        autocomplete="off"
+        spellcheck="false"
+        class="w-full resize-y rounded-lg border-2 border-ink/20 bg-canvas px-3 py-3 font-mono text-sm outline-none focus:border-indigo-electric focus:ring-2 focus:ring-indigo-electric/30"
+        placeholder="Paste your password, API key, or top-secret guacamole recipe..."
+      />
+
+      <div class="grid gap-4 sm:grid-cols-2">
+        <motion-field>
+          <motion-label
+            for="expiration"
+            class="h-12"
+          >
+            Burn after
+          </motion-label>
+          <select
+            id="expiration"
+            v-model="expiration"
+            class="w-full rounded-lg border-2 border-ink/20 bg-canvas px-3 py-2.5 font-medium outline-none focus:border-indigo-electric focus:ring-2 focus:ring-indigo-electric/30"
+          >
+            <option
+              v-for="opt in expirationOptions"
+              :key="opt.value"
+              :value="opt.value"
+            >
+              {{ opt.label }}
+            </option>
+          </select>
+        </motion-field>
+
+        <motion-field>
+          <motion-label
+            for="passphrase"
+            class="h-12"
+          >
+            <span>Passphrase</span>
+            <span class="text-xs font-normal text-ink-muted">
+              Optional — for extra spicy paranoia
+            </span>
+          </motion-label>
+          <motion-input-with-toggle
+            id="passphrase"
+            v-model:visible="showPassphrase"
+            v-model="passphrase"
+          />
+        </motion-field>
+      </div>
+
+      <p
+        v-if="error"
+        class="text-sm font-medium text-flame"
+        role="alert"
+      >
+        {{ error }}
+      </p>
+
+      <button
+        type="submit"
+        :disabled="loading"
+        class="w-full rounded-lg border-2 border-ink bg-flame px-5 py-3 font-bold text-white shadow-[3px_3px_0_0_#16161D] transition hover:bg-flame-dark disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-electric sm:w-auto"
+      >
+        {{ loading ? 'Forging your slip…' : 'Create Burn Slip' }}
+      </button>
+    </form>
+  </div>
+</template>

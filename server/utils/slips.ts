@@ -1,0 +1,59 @@
+import type { H3Event } from 'h3'
+import type { BurnslipEnv } from '../../types/cloudflare-env'
+import { generateSlipId } from '../../shared/crypto/client-crypto'
+
+export const SLIP_EXPIRATION_SECONDS = {
+  '30m': 1800,
+  '1h': 3600,
+  '4h': 14400,
+  '1d': 86400,
+  '3d': 259200,
+  '7d': 604800,
+} as const
+
+export type SlipExpirationPreset = keyof typeof SLIP_EXPIRATION_SECONDS
+
+export const DEFAULT_EXPIRATION: SlipExpirationPreset = '1h'
+export const MAX_CIPHERTEXT_BYTES = 64 * 1024
+
+export function getCloudflareEnv(event: H3Event): BurnslipEnv {
+  const env = event.context.cloudflare?.env
+  if (!env?.DB || !env.SERVER_PEPPER) {
+    throw createError({
+      statusCode: 503,
+      statusMessage: 'Service Unavailable',
+    })
+  }
+  return env
+}
+
+export function slipNotFound(): never {
+  throw createError({
+    statusCode: 404,
+    statusMessage: 'Not Found',
+  })
+}
+
+export function parseExpirationPreset(value: unknown): SlipExpirationPreset {
+  if (typeof value !== 'string' || !(value in SLIP_EXPIRATION_SECONDS)) {
+    throw createError({
+      statusCode: 400,
+      statusMessage: 'Bad Request',
+    })
+  }
+  return value as SlipExpirationPreset
+}
+
+export function assertValidSlipId(id: string): void {
+  if (!/^[A-Za-z0-9_-]{16,32}$/.test(id)) {
+    slipNotFound()
+  }
+}
+
+export function newSlipId(): string {
+  return generateSlipId()
+}
+
+export function nowUnix(): number {
+  return Math.floor(Date.now() / 1000)
+}

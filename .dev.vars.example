@@ -1,0 +1,7 @@
+# Copy to .dev.vars for local Wrangler / Pages dev (never commit real secrets).
+SERVER_PEPPER=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+
+# Optional: AdSense (also set in .env for Nuxt — public keys only)
+# NUXT_PUBLIC_ADSENSE_CLIENT=ca-pub-xxxxxxxxxxxxxxxx
+# NUXT_PUBLIC_ADSENSE_SLOT_BANNER=1234567890
+# NUXT_PUBLIC_ADSENSE_SLOT_SIDEBAR=0987654321
