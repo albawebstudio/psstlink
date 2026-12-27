@@ -9,11 +9,11 @@
           class="group flex items-center gap-2 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-flame"
         >
           <span
-            class="flex h-9 w-9 items-center justify-center rounded-lg bg-flame text-lg shadow-[2px_2px_0_0_#16161D]"
+            class="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-electric text-lg shadow-[2px_2px_0_0_#16161D]"
             aria-hidden="true"
-          >🔥</span>
-          <span class="text-lg font-bold tracking-tight group-hover:text-flame">
-            BurnSlip
+          >🤫</span>
+          <span class="text-lg font-bold tracking-tight group-hover:text-indigo-electric">
+            Psst<span class="text-flame">Link</span>
           </span>
         </NuxtLink>
       </div>
@@ -44,7 +44,7 @@
     <footer
       class="mx-auto max-w-6xl px-4 pb-10 text-center text-sm text-ink-muted"
     >
-      One view. Then poof. No accounts, no sign-ups — ads help keep the lights on.
+      Psst — one view per link, then it’s gone. No accounts. Ads keep the whispers free.
     </footer>
   </div>
 </template>

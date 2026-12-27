@@ -6,8 +6,8 @@ export const SLIP_ID_BYTES = 16
 export const VERIFIER_HASH_SALT_BYTES = 16
 export const PASSPHRASE_VERIFIER_BYTES = 32
 
-export const PBKDF2_ENCRYPT_INFO = 'burnslip:v1:encrypt'
-export const PBKDF2_VERIFIER_INFO = 'burnslip:v1:verifier'
+export const PBKDF2_ENCRYPT_INFO = 'psstlink:v1:encrypt'
+export const PBKDF2_VERIFIER_INFO = 'psstlink:v1:verifier'
 
-export const SERVER_ENVELOPE_INFO = 'burnslip:server-envelope:v1'
-export const SERVER_VERIFIER_INFO = 'burnslip:server-verifier:v1'
+export const SERVER_ENVELOPE_INFO = 'psstlink:server-envelope:v1'
+export const SERVER_VERIFIER_INFO = 'psstlink:server-verifier:v1'

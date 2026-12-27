@@ -1,6 +1,6 @@
 /// <reference types="@cloudflare/workers-types" />
 
-export interface BurnslipEnv {
+export interface PsstlinkEnv {
   DB: D1Database
   SERVER_PEPPER: string
 }
@@ -8,7 +8,7 @@ export interface BurnslipEnv {
 declare module 'h3' {
   interface H3EventContext {
     cloudflare?: {
-      env: BurnslipEnv
+      env: PsstlinkEnv
       context: ExecutionContext
     }
   }

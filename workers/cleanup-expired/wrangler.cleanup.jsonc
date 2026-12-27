@@ -1,6 +1,6 @@
 {
   "$schema": "../../node_modules/wrangler/config-schema.json",
-  "name": "burnslip-cleanup-expired",
+  "name": "psstlink-cleanup-expired",
   "main": "src/index.ts",
   "compatibility_date": "2025-04-01",
   "triggers": {
