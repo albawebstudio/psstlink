@@ -8,7 +8,7 @@
 	"pages_build_output_dir": "dist",
 	"d1_databases": [
 		{
-			"binding": "DB",
+			"binding": "burnslip",
 			"database_name": "burnslip",
 			"database_id": "ace361c2-43d2-4b69-8b49-392189e9cb60",
 			"migrations_dir": "migrations",
