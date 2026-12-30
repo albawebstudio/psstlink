@@ -4,10 +4,10 @@ import {
   LINK_KEY_BYTES,
   PASSPHRASE_VERIFIER_BYTES,
   PBKDF2_ENCRYPT_INFO,
-  PBKDF2_ITERATIONS,
   PBKDF2_VERIFIER_INFO,
   SLIP_ID_BYTES,
 } from './constants'
+import { pbkdf2Sha256 } from './pbkdf2'
 import {
   base64UrlToBytes,
   bytesToBase64Url,
@@ -35,25 +35,8 @@ async function pbkdf2Bytes(
   info: string,
   lengthBits: number,
 ): Promise<Uint8Array> {
-  const baseKey = await crypto.subtle.importKey(
-    'raw',
-    password,
-    'PBKDF2',
-    false,
-    ['deriveBits'],
-  )
   const domainSalt = combineDomainSalt(salt, info)
-  const bits = await crypto.subtle.deriveBits(
-    {
-      name: 'PBKDF2',
-      hash: 'SHA-256',
-      salt: domainSalt,
-      iterations: PBKDF2_ITERATIONS,
-    },
-    baseKey,
-    lengthBits,
-  )
-  return new Uint8Array(bits)
+  return pbkdf2Sha256(password, domainSalt, undefined, lengthBits / 8)
 }
 
 async function deriveAesKey(
