@@ -42,6 +42,47 @@ openssl rand -hex 32
 pnpm test
 ```
 
+## MCP connector (`/mcp`)
+
+PsstLink exposes a [Model Context Protocol](https://modelcontextprotocol.io) server at **`/mcp`** (Streamable HTTP, stateless). Any assistant or IDE that supports a custom MCP / connector URL can create and open one-time secret links without pasting credentials into chat.
+
+**Production URL:** `https://psstlink.com/mcp`
+
+### Tools
+
+| Tool | Purpose |
+|------|---------|
+| `create_secret_link` | Encrypt and store a secret; returns a one-time URL (key in `#fragment`) |
+| `check_secret_link` | See if a link is still active, expiry, passphrase requirement |
+| `open_secret_link` | Recipient retrieves the secret (destroys the server copy) |
+| `generate_strong_password` | Random password for pairing with `create_secret_link` |
+
+Resource **`secure-sharing-guide`** (`psstlink://docs/secure-sharing`) describes safe delivery (out-of-band passphrase, no secrets in email/Slack, etc.).
+
+### Example: Claude Desktop / Cursor
+
+Add a connector pointing at your deployment:
+
+```json
+{
+  "mcpServers": {
+    "psstlink": {
+      "url": "https://psstlink.com/mcp"
+    }
+  }
+}
+```
+
+Use **`pnpm dev:cf`** locally, then set `"url": "http://localhost:8788/mcp"` (Wrangler Pages dev port may vary).
+
+### Example prompts
+
+- “Help me send my accountant a password securely.”
+- “Make a strong password for the new hire and send it as a one-time PsstLink.”
+- “I need to get an API key from a client — what’s the safe way?”
+
+The model should call `create_secret_link` (and optionally `generate_strong_password`) instead of echoing secrets in the conversation.
+
 ## Deploy
 
 ```bash
