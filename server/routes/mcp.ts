@@ -1,5 +1,6 @@
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js'
 import { createPsstlinkMcpServer } from '../mcp/create-server'
+import { PSSTLINK_MCP_TRANSPORT_OPTIONS } from '../mcp/mcp-http-options'
 import { headersFromEvent, toMcpWebRequest } from '../mcp/to-web-request'
 import { getCloudflareEnv } from '../utils/slips'
 
@@ -36,9 +37,9 @@ export default defineEventHandler(async (event) => {
   const env = getCloudflareEnv(event)
   const publicOrigin = getRequestURL(event).origin
 
-  const transport = new WebStandardStreamableHTTPServerTransport({
-    sessionIdGenerator: undefined,
-  })
+  const transport = new WebStandardStreamableHTTPServerTransport(
+    PSSTLINK_MCP_TRANSPORT_OPTIONS,
+  )
 
   const server = createPsstlinkMcpServer({ env, publicOrigin })
 
