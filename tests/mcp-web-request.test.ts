@@ -59,4 +59,21 @@ describe('toMcpWebRequest', () => {
     )
     expect(request.method).toBe('POST')
   })
+
+  it('resolves relative req.url (Cloudflare Pages dev)', () => {
+    const event = {
+      req: {
+        method: 'POST',
+        url: '/mcp',
+        headers: {
+          host: 'localhost:8788',
+          accept: 'application/json, text/event-stream',
+        },
+        body: null,
+      },
+    } as unknown as H3Event
+
+    const request = toMcpWebRequest(event)
+    expect(request.url).toBe('http://localhost:8788/mcp')
+  })
 })
