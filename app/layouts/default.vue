@@ -1,3 +1,7 @@
+<script setup lang="ts">
+const adsenseEnabled = useAdsenseEnabled()
+</script>
+
 <template>
   <div>
     <header class="border-b-2 border-ink/10 bg-canvas/95 backdrop-blur-sm">
@@ -16,6 +20,15 @@
             Psst<span class="text-flame">Link</span>
           </span>
         </NuxtLink>
+        <nav class="ml-auto flex items-center gap-2">
+          <NuxtLink
+            to="/connect"
+            class="rounded-lg border-2 border-transparent px-3 py-1.5 text-sm font-semibold text-ink-muted transition hover:border-ink/15 hover:bg-white hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-electric"
+            active-class="!border-ink/20 !bg-white !text-ink"
+          >
+            Connect AI
+          </NuxtLink>
+        </nav>
       </div>
     </header>
 
@@ -24,7 +37,10 @@
         class="flex flex-col items-center gap-8 lg:flex-row lg:items-start lg:justify-center lg:gap-12"
       >
         <main class="w-full min-w-0 max-w-xl flex-1 space-y-8 lg:flex-none">
-          <div class="flex justify-center lg:hidden">
+          <div
+            v-if="adsenseEnabled"
+            class="flex justify-center lg:hidden"
+          >
             <adsense-slot
               variant="banner"
               class="w-full"
@@ -33,7 +49,10 @@
           <slot />
         </main>
 
-        <aside class="hidden w-[160px] shrink-0 lg:block">
+        <aside
+          v-if="adsenseEnabled"
+          class="hidden w-[160px] shrink-0 lg:block"
+        >
           <div class="sticky top-8">
             <adsense-slot variant="sidebar" />
           </div>

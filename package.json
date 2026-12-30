@@ -17,10 +17,12 @@
     "deploy:cleanup": "wrangler deploy -c workers/cleanup-expired/wrangler.cleanup.jsonc"
   },
   "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "nuxt": "^4.7.1",
     "nuxt-security": "2.7.0",
     "vue": "^3.5.46",
-    "vue-router": "^5.5.3"
+    "vue-router": "^5.5.3",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20251230.0",

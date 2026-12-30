@@ -16,6 +16,7 @@ declare global {
 }
 
 const config = useRuntimeConfig()
+const adsenseEnabled = useAdsenseEnabled()
 
 const adClient = computed(() => config.public.adsenseClient as string)
 const resolvedSlot = computed(
@@ -80,6 +81,7 @@ const sizeClass = computed(() =>
 
 <template>
   <aside
+    v-if="adsenseEnabled"
     class="flex shrink-0 flex-col items-center"
     :aria-label="isLive ? 'Advertisement' : 'Advertisement placeholder'"
   >
