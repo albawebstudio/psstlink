@@ -36,12 +36,40 @@ export function headersFromEvent(event: H3Event): Headers {
   return headers
 }
 
+/** Absolute request URL for Web `Request` (Cloudflare often sets `req.url` to a path only). */
+export function resolveRequestHref(event: H3Event): string {
+  const eventUrl = (event as H3Event & { url?: URL }).url
+  if (eventUrl instanceof URL) {
+    return eventUrl.href
+  }
+
+  const reqUrl = event.req.url ?? '/'
+  if (reqUrl.startsWith('http://') || reqUrl.startsWith('https://')) {
+    return new URL(reqUrl).href
+  }
+
+  const headers = headersFromEvent(event)
+  const host = headers.get('x-forwarded-host') ?? headers.get('host')
+  if (!host) {
+    throw new Error('Cannot resolve request URL: missing Host header')
+  }
+
+  const forwardedProto = headers.get('x-forwarded-proto')
+  const proto =
+    forwardedProto?.split(',')[0]?.trim() ||
+    (host.includes('localhost') || host.startsWith('127.0.0.1')
+      ? 'http'
+      : 'https')
+
+  return new URL(reqUrl, `${proto}://${host}`).href
+}
+
 /**
  * MCP's transport expects a web-standard `Request` (`headers.get`, etc.).
  * On Cloudflare Pages, `event.req` may use a non-standard headers object.
  */
 export function toMcpWebRequest(event: H3Event): Request {
-  const url = (event.url ?? new URL(event.req.url)).href
+  const url = resolveRequestHref(event)
   const method = (event.req.method || 'GET').toUpperCase()
   const headers = headersFromEvent(event)
 
