@@ -9,6 +9,7 @@ useSeoMeta({
 const secret = ref('')
 const expiration = ref('1h')
 const passphrase = ref('')
+const showPassphraseField = ref(false)
 const showPassphrase = ref(false)
 const loading = ref(false)
 const error = ref('')
@@ -71,7 +72,7 @@ async function onSubmit() {
     expiresAt.value = exp
     createdWithPassphrase.value = Boolean(passphrase.value)
     secret.value = ''
-    passphrase.value = ''
+    clearPassphraseField()
   } catch {
     error.value = 'Could not create your link. Try again in a moment.'
   } finally {
@@ -93,10 +94,17 @@ async function copyLink() {
   }
 }
 
+function clearPassphraseField() {
+  showPassphraseField.value = false
+  passphrase.value = ''
+  showPassphrase.value = false
+}
+
 function reset() {
   shareUrl.value = ''
   expiresAt.value = 0
   createdWithPassphrase.value = false
+  clearPassphraseField()
   error.value = ''
   copied.value = false
 }
@@ -174,46 +182,57 @@ function reset() {
         placeholder="Paste your password, API key, or top-secret guacamole recipe..."
       />
 
-      <div class="grid gap-4 sm:grid-cols-2">
-        <motion-field>
-          <motion-label
-            for="expiration"
-            class="h-12"
+      <motion-field class="max-w-sm">
+        <motion-label for="expiration">
+          Link expires
+        </motion-label>
+        <select
+          id="expiration"
+          v-model="expiration"
+          class="w-full rounded-lg border-2 border-ink/20 bg-canvas px-3 py-2.5 font-medium outline-none focus:border-indigo-electric focus:ring-2 focus:ring-indigo-electric/30"
+        >
+          <option
+            v-for="opt in expirationOptions"
+            :key="opt.value"
+            :value="opt.value"
           >
-            Link expires
-          </motion-label>
-          <select
-            id="expiration"
-            v-model="expiration"
-            class="w-full rounded-lg border-2 border-ink/20 bg-canvas px-3 py-2.5 font-medium outline-none focus:border-indigo-electric focus:ring-2 focus:ring-indigo-electric/30"
-          >
-            <option
-              v-for="opt in expirationOptions"
-              :key="opt.value"
-              :value="opt.value"
-            >
-              {{ opt.label }}
-            </option>
-          </select>
-        </motion-field>
+            {{ opt.label }}
+          </option>
+        </select>
+      </motion-field>
 
-        <motion-field>
-          <motion-label
-            for="passphrase"
-            class="h-12"
-          >
-            <span>Passphrase</span>
-            <span class="text-xs font-normal text-ink-muted">
-              Optional — extra hush-hush
-            </span>
-          </motion-label>
-          <motion-input-with-toggle
-            id="passphrase"
-            v-model:visible="showPassphrase"
-            v-model="passphrase"
-          />
-        </motion-field>
-      </div>
+      <motion-field v-if="showPassphraseField">
+        <motion-label for="passphrase">
+          Passphrase
+        </motion-label>
+        <p class="mb-2 text-sm text-ink-muted">
+          Send the link one way (email, Slack) and tell them this passphrase
+          another (text, call, Signal). They need both to open the secret; we
+          only store a verifier, not the words themselves. Three wrong guesses
+          destroy the link.
+        </p>
+        <motion-input-with-toggle
+          id="passphrase"
+          v-model:visible="showPassphrase"
+          v-model="passphrase"
+        />
+        <button
+          type="button"
+          class="mt-2 text-sm font-medium text-ink-muted underline decoration-ink-muted/40 underline-offset-2 hover:text-ink hover:decoration-ink/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame"
+          @click="clearPassphraseField"
+        >
+          Remove passphrase
+        </button>
+      </motion-field>
+      <p v-else>
+        <button
+          type="button"
+          class="font-medium text-indigo-electric underline decoration-indigo-electric/30 underline-offset-2 hover:decoration-indigo-electric focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame"
+          @click="showPassphraseField = true"
+        >
+          Add a passphrase
+        </button>
+      </p>
 
       <p
         v-if="error"
