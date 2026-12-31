@@ -18,7 +18,10 @@ export default defineNuxtConfig({
   vite: {
     plugins: [tailwindcss()],
   },
-  modules: ['nuxt-security'],
+  modules: [
+    'nuxt-gtag',
+    'nuxt-security'
+  ],
   nitro: {
     preset: 'cloudflare-pages',
     cloudflare: {
@@ -95,5 +98,8 @@ export default defineNuxtConfig({
     tsConfig: {
       include: ['../types/**/*.d.ts'],
     },
+  },
+  gtag: {
+    id: 'G-55T77K3SPN'
   },
 })
