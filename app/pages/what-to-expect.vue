@@ -180,6 +180,17 @@ useSeoMeta({
       </ul>
     </section>
 
+    <p class="text-center text-sm text-ink-muted sm:text-left">
+      Safety-minded?
+      <NuxtLink
+        to="/in-good-hands"
+        class="font-medium text-indigo-electric underline decoration-indigo-electric/30 underline-offset-2 hover:decoration-indigo-electric"
+      >
+        In good hands?
+      </NuxtLink>
+      walks through the same ideas with a security lens.
+    </p>
+
     <motion-state-panel
       tone="muted"
       title="TL;DR"

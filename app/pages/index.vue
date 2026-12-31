@@ -112,10 +112,10 @@ function reset() {
         Whisper passwords, API keys, and other sensitive stuff — one link, one
         view, no trail left in chat history.
         <NuxtLink
-          to="/what-to-expect"
+          to="/in-good-hands"
           class="font-medium text-indigo-electric underline decoration-indigo-electric/30 underline-offset-2 hover:decoration-indigo-electric"
         >
-          What to expect
+          In good hands?
         </NuxtLink>
       </p>
     </div>

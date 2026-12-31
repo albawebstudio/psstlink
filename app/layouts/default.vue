@@ -22,6 +22,13 @@ const adsenseEnabled = useAdsenseEnabled()
         </NuxtLink>
         <nav class="ml-auto flex flex-wrap items-center justify-end gap-2">
           <NuxtLink
+            to="/in-good-hands"
+            class="rounded-lg border-2 border-transparent px-3 py-1.5 text-sm font-semibold text-ink-muted transition hover:border-ink/15 hover:bg-white hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-electric"
+            active-class="!border-ink/20 !bg-white !text-ink"
+          >
+            In good hands?
+          </NuxtLink>
+          <NuxtLink
             to="/what-to-expect"
             class="rounded-lg border-2 border-transparent px-3 py-1.5 text-sm font-semibold text-ink-muted transition hover:border-ink/15 hover:bg-white hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-electric"
             active-class="!border-ink/20 !bg-white !text-ink"
@@ -72,10 +79,10 @@ const adsenseEnabled = useAdsenseEnabled()
     >
       Psst — one view per link, then it’s gone. No accounts.
       <NuxtLink
-        to="/what-to-expect"
+        to="/in-good-hands"
         class="font-medium text-indigo-electric underline decoration-indigo-electric/30 underline-offset-2 hover:decoration-indigo-electric"
       >
-        How it works
+        In good hands?
       </NuxtLink>
       · Ads keep the whispers free.
     </footer>
