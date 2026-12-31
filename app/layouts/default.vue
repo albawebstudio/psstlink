@@ -20,7 +20,14 @@ const adsenseEnabled = useAdsenseEnabled()
             Psst<span class="text-flame">Link</span>
           </span>
         </NuxtLink>
-        <nav class="ml-auto flex items-center gap-2">
+        <nav class="ml-auto flex flex-wrap items-center justify-end gap-2">
+          <NuxtLink
+            to="/what-to-expect"
+            class="rounded-lg border-2 border-transparent px-3 py-1.5 text-sm font-semibold text-ink-muted transition hover:border-ink/15 hover:bg-white hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-electric"
+            active-class="!border-ink/20 !bg-white !text-ink"
+          >
+            What to expect
+          </NuxtLink>
           <NuxtLink
             to="/connect"
             class="rounded-lg border-2 border-transparent px-3 py-1.5 text-sm font-semibold text-ink-muted transition hover:border-ink/15 hover:bg-white hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-electric"
@@ -63,7 +70,14 @@ const adsenseEnabled = useAdsenseEnabled()
     <footer
       class="mx-auto max-w-6xl px-4 pb-10 text-center text-sm text-ink-muted"
     >
-      Psst — one view per link, then it’s gone. No accounts. Ads keep the whispers free.
+      Psst — one view per link, then it’s gone. No accounts.
+      <NuxtLink
+        to="/what-to-expect"
+        class="font-medium text-indigo-electric underline decoration-indigo-electric/30 underline-offset-2 hover:decoration-indigo-electric"
+      >
+        How it works
+      </NuxtLink>
+      · Ads keep the whispers free.
     </footer>
   </div>
 </template>
