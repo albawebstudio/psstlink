@@ -8,21 +8,21 @@ withDefaults(
 )
 
 const toneClass: Record<string, string> = {
-  default: 'border-ink bg-white',
-  warn: 'border-flame bg-flame/5',
-  muted: 'border-ink/30 bg-canvas',
-  success: 'border-indigo-electric bg-indigo-electric/5',
+  default: 'border-primary-950/15 bg-surface',
+  warn: 'border-secondary-600 bg-secondary-50',
+  muted: 'border-primary-950/20 bg-surface-muted',
+  success: 'border-accent bg-accent-soft/60',
 }
 </script>
 
 <template>
   <div
-    class="rounded-2xl border-2 p-6 shadow-[4px_4px_0_0_#16161D]"
+    class="rounded-2xl border-2 p-6 shadow-brutal"
     :class="toneClass[tone]"
   >
-    <h1 class="text-xl font-bold">
+    <h2 class="text-xl font-bold">
       {{ title }}
-    </h1>
+    </h2>
     <div
       v-if="$slots.default"
       class="mt-2 text-ink-muted"

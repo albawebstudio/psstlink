@@ -129,3 +129,10 @@ To test after deploy: browser devtools → Network → document response → `Co
 - Link keys live only in the URL `#fragment` (never sent to the server).
 - Rows are **hard-deleted** on reveal, expiry, or failed passphrase lockout.
 - No secrets, URL fragments, or passphrases are logged.
+
+## Color Scheme
+
+| Color Name    | Preview                                                                   |
+|---------------|---------------------------------------------------------------------------|
+| Tangaroa     | ![#021b44](https://img.shields.io/badge/-021b44-021b44?style=flat-square) |
+| Amber  | ![#fdc000](https://img.shields.io/badge/-fdc000-fdc000?style=flat-square) |
