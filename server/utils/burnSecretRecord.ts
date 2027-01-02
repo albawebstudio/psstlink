@@ -4,39 +4,39 @@ import {
   envelopeDecryptPayload,
   verifyPassphraseVerifier,
 } from './crypto'
-import { nowUnix } from './slips'
+import { nowUnix } from './secrets'
 
 const MAX_FAILED_ATTEMPTS = 3
 
-export type BurnSlipFailureReason =
+export type BurnSecretFailureReason =
   | 'not_found'
   | 'expired'
   | 'unauthorized'
   | 'gone'
 
-export type BurnSlipResult =
+export type BurnSecretResult =
   | {
       ok: true
       ciphertext: string
       clientIv: string
       kdfSalt: string
     }
-  | { ok: false; reason: BurnSlipFailureReason }
+  | { ok: false; reason: BurnSecretFailureReason }
 
-export async function burnSlipRecord(
+export async function burnSecretRecord(
   env: PsstlinkEnv,
-  slipId: string,
+  secretId: string,
   passphraseVerifier?: string,
-): Promise<BurnSlipResult> {
+): Promise<BurnSecretResult> {
   const now = nowUnix()
 
   const row = await env.DB.prepare(
     `SELECT encrypted_payload, client_iv, server_iv, kdf_salt,
             requires_passphrase, encrypted_passphrase_verifier, verifier_iv,
             failed_attempts, expires_at
-     FROM slips WHERE id = ?1`,
+     FROM secrets WHERE id = ?1`,
   )
-    .bind(slipId)
+    .bind(secretId)
     .first<{
       encrypted_payload: string
       client_iv: string
@@ -51,7 +51,7 @@ export async function burnSlipRecord(
 
   if (!row || row.expires_at <= now) {
     if (row) {
-      await env.DB.prepare('DELETE FROM slips WHERE id = ?1').bind(slipId).run()
+      await env.DB.prepare('DELETE FROM secrets WHERE id = ?1').bind(secretId).run()
     }
     return { ok: false, reason: row ? 'expired' : 'not_found' }
   }
@@ -68,29 +68,29 @@ export async function burnSlipRecord(
         passphraseVerifier,
         row.encrypted_passphrase_verifier,
         row.verifier_iv,
-        slipId,
+        secretId,
         env.SERVER_PEPPER,
       ))
     ) {
       const nextAttempts = row.failed_attempts + 1
       if (nextAttempts >= MAX_FAILED_ATTEMPTS) {
-        await env.DB.prepare('DELETE FROM slips WHERE id = ?1').bind(slipId).run()
+        await env.DB.prepare('DELETE FROM secrets WHERE id = ?1').bind(secretId).run()
         return { ok: false, reason: 'gone' }
       }
       await env.DB.prepare(
-        'UPDATE slips SET failed_attempts = ?1 WHERE id = ?2',
+        'UPDATE secrets SET failed_attempts = ?1 WHERE id = ?2',
       )
-        .bind(nextAttempts, slipId)
+        .bind(nextAttempts, secretId)
         .run()
       return { ok: false, reason: 'unauthorized' }
     }
   }
 
   const deleted = await env.DB.prepare(
-    `DELETE FROM slips WHERE id = ?1 AND expires_at > ?2
+    `DELETE FROM secrets WHERE id = ?1 AND expires_at > ?2
      RETURNING encrypted_payload, client_iv, server_iv, kdf_salt`,
   )
-    .bind(slipId, now)
+    .bind(secretId, now)
     .first<{
       encrypted_payload: string
       client_iv: string
@@ -105,7 +105,7 @@ export async function burnSlipRecord(
   const clientCipher = await envelopeDecryptPayload(
     deleted.encrypted_payload,
     deleted.server_iv,
-    slipId,
+    secretId,
     env.SERVER_PEPPER,
   )
 

@@ -86,7 +86,7 @@ useSeoMeta({
         <p class="text-sm text-ink-muted">
           Security isn’t just encryption — it’s <em>not keeping stuff forever</em>.
           When someone opens the link and decrypts successfully, we
-          <strong class="font-semibold text-ink">hard-delete</strong> that slip
+          <strong class="font-semibold text-ink">hard-delete</strong> that secret
           immediately. No archive, no “restore from backup,” no second helping for
           the curious intern.
         </p>
@@ -168,7 +168,7 @@ useSeoMeta({
         burns them open.
       </p>
       <p class="text-sm text-ink-muted">
-        Per slip we keep: slip ID, encrypted payload + IVs, KDF salt, expiry
+        Per secret we keep: secret ID, encrypted payload + IVs, KDF salt, expiry
         timestamps, passphrase-required flag, optional encrypted verifier,
         failed-guess count. We do
         <strong class="font-semibold text-ink">not</strong> keep plaintext,
@@ -197,7 +197,7 @@ useSeoMeta({
         </li>
         <li>
           Compare request URLs to your address bar — API calls use
-          <code class="font-mono text-xs">/api/slips/...</code> without the
+          <code class="font-mono text-xs">/api/secrets/...</code> without the
           <code class="font-mono text-xs">#key</code> attached.
         </li>
         <li>

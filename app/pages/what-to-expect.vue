@@ -112,7 +112,7 @@ useSeoMeta({
         <p class="text-sm text-ink-muted">
           Links also evaporate when they hit their expiry time (you pick 30 minutes
           up to 7 days), or if someone burns through too many wrong passphrase
-          guesses (see below). A background janitor sweeps expired slips every few
+          guesses (see below). A background janitor sweeps expired secrets every few
           minutes so dusty links don’t hang around forever.
         </p>
       </section>
@@ -153,10 +153,10 @@ useSeoMeta({
               📦 What we actually store
             </h2>
             <p class="text-sm text-ink-muted">
-              For each slip, roughly:
+              For each secret, roughly:
             </p>
             <ul class="list-inside list-disc space-y-2 text-sm text-ink-muted marker:text-secondary-700">
-              <li>A random slip ID (in the path — not secret).</li>
+              <li>A random secret ID (in the path — not the link key).</li>
               <li>Encrypted payload blobs, IVs, and KDF salt (needed to decrypt on the client).</li>
               <li>Whether a passphrase is required, plus an encrypted passphrase verifier if so.</li>
               <li>Created / expiry timestamps and a failed-guess counter.</li>

@@ -70,7 +70,7 @@ async function onSubmit() {
     )
 
     const { id, expiresAt: exp } = await $fetch<{ id: string; expiresAt: number }>(
-      '/api/slips',
+      '/api/secrets',
       {
         method: 'POST',
         body: {

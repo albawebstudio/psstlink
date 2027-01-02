@@ -2,7 +2,7 @@ import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/
 import { createPsstlinkMcpServer } from '../mcp/create-server'
 import { PSSTLINK_MCP_TRANSPORT_OPTIONS } from '../mcp/mcp-http-options'
 import { headersFromEvent, toMcpWebRequest } from '../mcp/to-web-request'
-import { getCloudflareEnv } from '../utils/slips'
+import { getCloudflareEnv } from '../utils/secrets'
 
 const MCP_CORS_HEADERS: Record<string, string> = {
   'Access-Control-Allow-Origin': '*',

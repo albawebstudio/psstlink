@@ -1,7 +1,7 @@
 import type { PsstlinkEnv } from '../../types/cloudflare-env'
-import { nowUnix } from './slips'
+import { nowUnix } from './secrets'
 
-export type SlipMetaResult =
+export type SecretMetaResult =
   | {
       ok: true
       requiresPassphrase: boolean
@@ -10,16 +10,16 @@ export type SlipMetaResult =
     }
   | { ok: false; reason: 'not_found' | 'expired' }
 
-export async function fetchSlipMeta(
+export async function fetchSecretMeta(
   env: PsstlinkEnv,
-  slipId: string,
-): Promise<SlipMetaResult> {
+  secretId: string,
+): Promise<SecretMetaResult> {
   const now = nowUnix()
 
   const row = await env.DB.prepare(
-    'SELECT requires_passphrase, expires_at, kdf_salt FROM slips WHERE id = ?1',
+    'SELECT requires_passphrase, expires_at, kdf_salt FROM secrets WHERE id = ?1',
   )
-    .bind(slipId)
+    .bind(secretId)
     .first<{
       requires_passphrase: number
       expires_at: number
@@ -31,7 +31,7 @@ export async function fetchSlipMeta(
   }
 
   if (row.expires_at <= now) {
-    await env.DB.prepare('DELETE FROM slips WHERE id = ?1').bind(slipId).run()
+    await env.DB.prepare('DELETE FROM secrets WHERE id = ?1').bind(secretId).run()
     return { ok: false, reason: 'expired' }
   }
 

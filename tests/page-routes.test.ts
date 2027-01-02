@@ -25,3 +25,41 @@ describe('in-good-hands page', () => {
     }
   })
 })
+
+describe('privacy page', () => {
+  it('covers core privacy topics aligned with product behavior', () => {
+    const page = readRepoFile('app/pages/privacy.vue')
+    const headings = [
+      'Privacy policy',
+      'Who runs PsstLink',
+      'What we don’t collect',
+      'What we temporarily store',
+      'Cookies and local storage',
+      'We don’t sell your data',
+    ]
+    for (const heading of headings) {
+      expect(page).toContain(heading)
+    }
+    expect(page).toContain('psstlink-color-scheme')
+    expect(page).toContain('Alba Web Studio')
+  })
+})
+
+describe('terms page', () => {
+  it('covers core terms aligned with product behavior', () => {
+    const page = readRepoFile('app/pages/terms.vue')
+    const headings = [
+      'Terms &amp; conditions',
+      'What the Service is',
+      'Acceptable use',
+      'Your responsibilities',
+      'Limitation of liability',
+      'Governing law',
+    ]
+    for (const heading of headings) {
+      expect(page).toContain(heading)
+    }
+    expect(page).toContain('to="/privacy"')
+    expect(page).toContain('64&nbsp;KB')
+  })
+})

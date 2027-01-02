@@ -1,3 +1,4 @@
+-- Legacy burnslip D1 schema (decommission after migration to psst/secrets).
 CREATE TABLE IF NOT EXISTS slips (
   id TEXT PRIMARY KEY,
   encrypted_payload TEXT NOT NULL,

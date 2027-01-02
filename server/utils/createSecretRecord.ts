@@ -7,24 +7,24 @@ import {
 import {
   DEFAULT_EXPIRATION,
   MAX_CIPHERTEXT_BYTES,
-  newSlipId,
+  newSecretId,
   nowUnix,
   parseExpirationPreset,
-  SLIP_EXPIRATION_SECONDS,
-  type SlipExpirationPreset,
-} from './slips'
+  SECRET_EXPIRATION_SECONDS,
+  type SecretExpirationPreset,
+} from './secrets'
 
-export interface CreateSlipRecordInput {
+export interface CreateSecretRecordInput {
   ciphertext: string
   clientIv: string
   kdfSalt: string
   passphraseVerifier?: string
-  expiration?: SlipExpirationPreset | string
+  expiration?: SecretExpirationPreset | string
 }
 
-export async function createSlipRecord(
+export async function createSecretRecord(
   env: PsstlinkEnv,
-  input: CreateSlipRecordInput,
+  input: CreateSecretRecordInput,
 ): Promise<{ id: string; expiresAt: number }> {
   const { ciphertext, clientIv, kdfSalt, passphraseVerifier } = input
 
@@ -40,11 +40,11 @@ export async function createSlipRecord(
   }
 
   const preset = parseExpirationPreset(input.expiration ?? DEFAULT_EXPIRATION)
-  const ttl = SLIP_EXPIRATION_SECONDS[preset]
+  const ttl = SECRET_EXPIRATION_SECONDS[preset]
   const requiresPassphrase =
     typeof passphraseVerifier === 'string' && passphraseVerifier.length > 0
 
-  const id = newSlipId()
+  const id = newSecretId()
   const createdAt = nowUnix()
   const expiresAt = createdAt + ttl
 
@@ -64,7 +64,7 @@ export async function createSlipRecord(
   }
 
   await env.DB.prepare(
-    `INSERT INTO slips (
+    `INSERT INTO secrets (
       id, encrypted_payload, client_iv, server_iv, kdf_salt,
       requires_passphrase, encrypted_passphrase_verifier, verifier_iv,
       failed_attempts, created_at, expires_at

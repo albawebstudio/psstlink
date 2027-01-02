@@ -5,7 +5,7 @@ import {
 } from '~/utils/crypto'
 
 const route = useRoute()
-const slipId = computed(() => String(route.params.id ?? ''))
+const secretId = computed(() => String(route.params.id ?? ''))
 
 useSeoMeta({
   title: 'Open psst link — PsstLink',
@@ -58,7 +58,7 @@ onMounted(async () => {
       requiresPassphrase: boolean
       expiresAt: number
       kdfSalt: string
-    }>(`/api/slips/${slipId.value}/meta`)
+    }>(`/api/secrets/${secretId.value}/meta`)
     requiresPassphrase.value = meta.requiresPassphrase
     expiresAt.value = meta.expiresAt
     kdfSalt.value = meta.kdfSalt
@@ -89,7 +89,7 @@ async function revealAndBurn() {
       ciphertext: string
       clientIv: string
       kdfSalt: string
-    }>(`/api/slips/${slipId.value}/burn`, {
+    }>(`/api/secrets/${secretId.value}/burn`, {
       method: 'POST',
       body,
     })
@@ -162,7 +162,7 @@ async function copySecret() {
 
     <div
       v-else-if="state === 'confirm' || state === 'auth-failed'"
-      class="space-y-5 rounded-2xl border-2 border-ink bg-white p-6 shadow-[4px_4px_0_0_#16161D]"
+      class="card space-y-5"
     >
       <h1 class="text-2xl font-bold">
         Someone sent you a psst link
@@ -170,7 +170,7 @@ async function copySecret() {
       <p class="text-ink-muted">
         Ready to peek? It opens once, then we delete it for good.
       </p>
-      <p class="text-sm text-indigo-electric">
+      <p class="text-sm font-medium text-accent">
         Expires {{ expiresLabel }}
       </p>
 
@@ -187,7 +187,7 @@ async function copySecret() {
 
       <p
         v-if="errorNote"
-        class="text-sm font-medium text-flame"
+        class="text-sm font-semibold text-secondary-800"
         role="alert"
       >
         {{ errorNote }}
@@ -195,7 +195,7 @@ async function copySecret() {
 
       <button
         type="button"
-        class="w-full rounded-lg border-2 border-ink bg-indigo-electric px-5 py-3 font-bold text-white shadow-[3px_3px_0_0_#16161D] transition hover:bg-indigo-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame sm:w-auto"
+        class="btn-primary w-full sm:w-auto"
         @click="revealAndBurn"
       >
         Open link
@@ -216,13 +216,13 @@ async function copySecret() {
       <motion-field>
         <motion-label>Your secret</motion-label>
         <pre
-          class="max-h-80 overflow-auto whitespace-pre-wrap break-all rounded-lg border-2 border-ink/20 bg-canvas p-4 font-mono text-sm"
+          class="max-h-80 overflow-auto whitespace-pre-wrap break-all rounded-xl border-2 border-ink/15 bg-surface-muted p-4 font-mono text-sm text-ink"
         >{{ plaintext }}</pre>
       </motion-field>
 
       <button
         type="button"
-        class="rounded-lg border-2 border-ink bg-flame px-5 py-2.5 font-bold text-white shadow-[2px_2px_0_0_#16161D] hover:bg-flame-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-electric"
+        class="btn-secondary"
         @click="copySecret"
       >
         {{ copied ? 'Copied!' : 'Copy secret' }}
