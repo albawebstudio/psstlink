@@ -1,58 +1,143 @@
 <script setup lang="ts">
+import BuyMeCoffeeButton from "~/components/BuyMeCoffeeButton.vue";
+
 const adsenseEnabled = useAdsenseEnabled()
 const route = useRoute()
 const isInnerRoute = computed(() =>
   ['/in-good-hands', '/what-to-expect', '/connect', '/privacy', '/terms'].includes(route.path),
 )
 const footerYear = new Date().getFullYear()
+
+const mobileNavOpen = ref(false)
+
+watch(
+  () => route.path,
+  () => {
+    mobileNavOpen.value = false
+  },
+)
+
+function toggleMobileNav() {
+  mobileNavOpen.value = !mobileNavOpen.value
+}
 </script>
 
 <template>
   <div class="flex min-h-screen flex-col">
     <header class="sticky top-0 z-50 border-b-2 border-ink/10 bg-surface-muted/90 backdrop-blur-md">
-      <div class="mx-auto flex max-w-7xl items-center gap-4 px-4 py-4 sm:px-6 lg:px-8">
-        <NuxtLink
-          to="/"
-          class="group flex shrink-0 items-center gap-3 rounded-xl transition group-hover:opacity-90 focus-ring"
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center gap-4 py-4">
+          <NuxtLink
+            to="/"
+            class="group flex shrink-0 items-center gap-3 rounded-xl transition group-hover:opacity-90 focus-ring"
+          >
+            <brand-logo
+              img-class="h-11 w-auto sm:h-12"
+            />
+          </NuxtLink>
+          <div class="ml-auto flex items-center justify-end gap-2 sm:gap-3">
+            <nav
+              class="hidden items-center gap-1 md:flex md:gap-2"
+              aria-label="Main"
+            >
+              <NuxtLink
+                to="/in-good-hands"
+                class="nav-link"
+                active-class="nav-link-active"
+              >
+                In good hands?
+              </NuxtLink>
+              <NuxtLink
+                to="/what-to-expect"
+                class="nav-link"
+                active-class="nav-link-active"
+              >
+                What to expect
+              </NuxtLink>
+              <NuxtLink
+                to="/connect"
+                class="nav-link"
+                active-class="nav-link-active"
+              >
+                Connect AI
+              </NuxtLink>
+            </nav>
+            <NuxtLink
+              to="/"
+              class="btn-primary order-1 shrink-0 px-4 py-2 text-sm md:order-3"
+            >
+              Share a Secret
+            </NuxtLink>
+            <theme-toggle class="order-2" />
+            <button
+              type="button"
+              class="order-3 -mr-1 rounded-sm p-1.5 text-ink-muted transition hover:text-ink focus-ring md:hidden"
+              :aria-expanded="mobileNavOpen"
+              aria-controls="mobile-main-nav"
+              :aria-label="mobileNavOpen ? 'Close menu' : 'Open menu'"
+              @click="toggleMobileNav"
+            >
+              <svg
+                v-if="!mobileNavOpen"
+                class="h-6 w-6"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              </svg>
+              <svg
+                v-else
+                class="h-6 w-6"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div
+          v-show="mobileNavOpen"
+          id="mobile-main-nav"
+          class="border-t border-ink/10 pb-4 pt-3 md:hidden"
         >
-          <brand-logo
-            img-class="h-11 w-auto sm:h-12"
-          />
-        </NuxtLink>
-        <div class="ml-auto flex flex-wrap items-center justify-end gap-2 sm:gap-3">
           <nav
-            class="flex flex-wrap items-center justify-end gap-1 sm:gap-2"
+            class="flex flex-col gap-1"
             aria-label="Main"
           >
             <NuxtLink
               to="/in-good-hands"
-              class="nav-link"
+              class="nav-link px-3 py-2"
               active-class="nav-link-active"
+              @click="mobileNavOpen = false"
             >
               In good hands?
             </NuxtLink>
             <NuxtLink
               to="/what-to-expect"
-              class="nav-link"
+              class="nav-link px-3 py-2"
               active-class="nav-link-active"
+              @click="mobileNavOpen = false"
             >
               What to expect
             </NuxtLink>
             <NuxtLink
               to="/connect"
-              class="nav-link"
+              class="nav-link px-3 py-2"
               active-class="nav-link-active"
+              @click="mobileNavOpen = false"
             >
               Connect AI
             </NuxtLink>
           </nav>
-          <theme-toggle />
-          <NuxtLink
-            to="/"
-            class="btn-primary shrink-0 px-4 py-2 text-sm"
-          >
-            Share a Secret
-          </NuxtLink>
         </div>
       </div>
     </header>
@@ -192,8 +277,12 @@ const footerYear = new Date().getFullYear()
 
       <hr class="my-6 border-ink/10 sm:mx-auto lg:my-8">
 
-      <div class="sm:flex sm:items-center sm:justify-between">
-        <span class="text-sm text-ink-muted">
+      <div
+        class="flex flex-col items-center gap-4 sm:grid sm:grid-cols-[minmax(0,auto)_minmax(0,1fr)_minmax(0,auto)] sm:items-center sm:gap-6"
+      >
+        <buy-me-coffee-button />
+
+        <p class="text-center text-sm text-ink-muted sm:text-left">
           © 2026 - {{ footerYear }} Alba Web Studio, LLC. PsstLink is proudly made in Minnesota by
           <NuxtLink
             to="https://albawebstudio.com"
@@ -202,9 +291,9 @@ const footerYear = new Date().getFullYear()
           >
             Alba Web Studio
           </NuxtLink>. That part’s no secret.
-        </span>
+        </p>
 
-        <div class="mt-4 flex gap-5 sm:mt-0 sm:justify-end">
+        <div class="flex justify-center sm:justify-end">
           <a
             href="https://github.com/albawebstudio/psstlink"
             class="rounded-sm text-ink-muted hover:text-ink focus-ring"

@@ -132,6 +132,39 @@ To test after deploy: browser devtools → Network → document response → `Co
 - Rows are **hard-deleted** on reveal, expiry, or failed passphrase lockout.
 - No secrets, URL fragments, or passphrases are logged.
 
+## Reporting issues
+
+### Security vulnerabilities
+
+**Do not open a public GitHub issue** for vulnerabilities in PsstLink (crypto, API, auth, data handling, or production `psstlink.com`). Public threads make it harder to fix things before others exploit them.
+
+Instead:
+
+1. **Preferred:** On the repo, use **Security → Report a vulnerability** ([GitHub private vulnerability reporting](https://github.com/albawebstudio/psstlink/security/advisories/new)) so maintainers can triage privately.
+2. **Or** contact [Alba Web Studio](https://albawebstudio.com) with a subject line that mentions PsstLink security.
+
+Include, when you can:
+
+- What you found and the impact (who is affected, data or access at risk)
+- Steps to reproduce on a current deploy or `main`
+- Your environment (browser, `pnpm dev` vs `dev:cf`, etc.)
+- Whether you need coordinated disclosure or a timeline
+
+We aim to acknowledge reports within a few business days. Please do not include live secrets, production passphrases, or real user payloads — use redacted examples.
+
+### Bugs, features, and questions
+
+For non-security work — bugs, docs gaps, deploy pain, MCP behavior, or feature ideas — use a normal GitHub issue:
+
+1. Search [existing issues](https://github.com/albawebstudio/psstlink/issues) so we can consolidate duplicates.
+2. Open a [new issue](https://github.com/albawebstudio/psstlink/issues/new) with a clear title and:
+   - **What happened** vs **what you expected**
+   - Steps to reproduce (commands, routes, minimal payload if relevant — no real secrets)
+   - Version or commit, Node/pnpm versions, and whether you used `pnpm dev` or `pnpm dev:cf`
+3. For feature requests, describe the problem you are solving and any constraints (edge runtime, zero-account model, etc.).
+
+Privacy or terms questions can also go through GitHub, or via Alba Web Studio as noted on the [privacy](https://psstlink.com/privacy) and [terms](https://psstlink.com/terms) pages.
+
 ## Color Scheme
 
 | Color Name    | Preview                                                                   |
