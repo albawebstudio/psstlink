@@ -34,6 +34,25 @@ const GOOGLE_AD_CONNECT_HOSTS = [
   'https://*.adtrafficquality.google',
 ] as const
 
+const BUY_ME_COFFEE_SCRIPT_HOSTS = [
+  'https://cdnjs.buymeacoffee.com',
+] as const
+
+const BUY_ME_COFFEE_FRAME_HOSTS = [
+  'https://www.buymeacoffee.com',
+  'https://buymeacoffee.com',
+] as const
+
+const BUY_ME_COFFEE_IMAGE_HOSTS = [
+  'https://cdn.buymeacoffee.com',
+  'https://cdnjs.buymeacoffee.com',
+] as const
+
+const BUY_ME_COFFEE_CONNECT_HOSTS = [
+  'https://www.buymeacoffee.com',
+  'https://buymeacoffee.com',
+] as const
+
 /**
  * CSP for PsstLink: strict baseline + Google Fonts + AdSense (nonce-based Nuxt scripts).
  * @see https://nuxt-security.vercel.app/headers/csp
@@ -45,6 +64,7 @@ export function createContentSecurityPolicy(
   const connectSrc: string[] = [
     "'self'",
     ...GOOGLE_AD_CONNECT_HOSTS,
+    ...BUY_ME_COFFEE_CONNECT_HOSTS,
   ]
 
   if (isDev) {
@@ -72,6 +92,7 @@ export function createContentSecurityPolicy(
       "'nonce-{{nonce}}'",
       "'strict-dynamic'",
       ...GOOGLE_AD_SCRIPT_HOSTS,
+      ...BUY_ME_COFFEE_SCRIPT_HOSTS,
     ],
     'style-src': [
       "'self'",
@@ -79,9 +100,19 @@ export function createContentSecurityPolicy(
       'https://fonts.googleapis.com',
     ],
     'font-src': ["'self'", 'https://fonts.gstatic.com', 'data:'],
-    'img-src': ["'self'", 'data:', 'blob:', ...GOOGLE_AD_IMAGE_HOSTS],
+    'img-src': [
+      "'self'",
+      'data:',
+      'blob:',
+      ...GOOGLE_AD_IMAGE_HOSTS,
+      ...BUY_ME_COFFEE_IMAGE_HOSTS,
+    ],
     'connect-src': connectSrc,
-    'frame-src': ["'self'", ...GOOGLE_AD_FRAME_HOSTS],
+    'frame-src': [
+      "'self'",
+      ...GOOGLE_AD_FRAME_HOSTS,
+      ...BUY_ME_COFFEE_FRAME_HOSTS,
+    ],
   }
 
   if (!isDev) {
