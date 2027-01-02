@@ -1,6 +1,6 @@
 # PsstLink
 
-Psst… here's a one-time link.
+Psst… one link. One peek. No accounts, no drama.
 
 Zero-account secret sharing on the edge — [psstlink.com](https://psstlink.com).
 
@@ -21,9 +21,11 @@ cp .dev.vars.example .dev.vars   # set SERVER_PEPPER to 64+ hex chars (256-bit)
 Create D1 and update `database_id` in `wrangler.jsonc` and `workers/cleanup-expired/wrangler.cleanup.jsonc`:
 
 ```bash
-pnpm wrangler d1 create burnslip   # internal D1 name; binding id goes in wrangler files
+pnpm wrangler d1 create psst   # D1 database name; binding id goes in wrangler files
 pnpm db:migrate:local
 ```
+
+Legacy `burnslip` / `slips` schema (pre-migration) lives under `migrations/legacy-burnslip/` for reference until that database is decommissioned.
 
 ### Development
 
@@ -95,12 +97,12 @@ Keep the Cleanup Worker’s D1 `database_id` identical to the Pages project bind
 
 ### D1 / Pages deploy errors
 
-- **Binding name must be `DB`** — Nitro routes use `event.context.cloudflare.env.DB`. A binding named `burnslip` (or anything else) fails publish validation and breaks the API at runtime.
+- **Binding name must be `DB`** — Nitro routes use `event.context.cloudflare.env.DB`. A binding named after the D1 database (or anything other than `DB`) fails publish validation and breaks the API at runtime.
 - **`database_id`** must be the UUID from `pnpm wrangler d1 list` for the **same Cloudflare account** as the Pages project.
 - **“database … was not found” on Git deploy** — Assets upload, then Functions fail: the Pages project is almost always on a **different Cloudflare account** than where you ran `wrangler d1 create`. The D1 UUID is only valid in the account that owns it. Fix:
   1. In the dashboard (top-left account switcher), open **Workers & Pages → your Git-connected project** and note which account you’re in.
-  2. Run `pnpm wrangler whoami` and `pnpm wrangler d1 list` locally — confirm the `burnslip` DB appears for **that same account**.
-  3. If they differ, either reconnect the repo to a project under the account that has D1 (Cloudflare Pages project name is **`burnslip`** — domains include psstlink.com), or create a new D1 in the Git project’s account and update `database_id` in `wrangler.jsonc` + cleanup worker, then `pnpm db:migrate:remote`.
+  2. Run `pnpm wrangler whoami` and `pnpm wrangler d1 list` locally — confirm the **`psst`** D1 database appears for **that same account**.
+  3. If they differ, either reconnect the repo to a project under the account that has D1 (Cloudflare Pages project name is **`burnslip`** — domains include psstlink.com), or create a new D1 (`psst`) in the Git project’s account and update `database_id` in `wrangler.jsonc` + cleanup worker, then `pnpm db:migrate:remote`.
   4. **Verify CLI deploy works:** `pnpm deploy:pages`. If that succeeds but Git fails, it’s an account / project mismatch, not bad config.
 - **CI (GitHub Actions, etc.):** set `CLOUDFLARE_ACCOUNT_ID` and an API token with **D1 Edit** + **Pages Edit** for that account.
 - Do not put `remote: true` inside `d1_databases` in `wrangler.jsonc`; use `pnpm db:migrate:remote` for migrations.
@@ -129,3 +131,43 @@ To test after deploy: browser devtools → Network → document response → `Co
 - Link keys live only in the URL `#fragment` (never sent to the server).
 - Rows are **hard-deleted** on reveal, expiry, or failed passphrase lockout.
 - No secrets, URL fragments, or passphrases are logged.
+
+## Reporting issues
+
+### Security vulnerabilities
+
+**Do not open a public GitHub issue** for vulnerabilities in PsstLink (crypto, API, auth, data handling, or production `psstlink.com`). Public threads make it harder to fix things before others exploit them.
+
+Instead:
+
+1. **Preferred:** On the repo, use **Security → Report a vulnerability** ([GitHub private vulnerability reporting](https://github.com/albawebstudio/psstlink/security/advisories/new)) so maintainers can triage privately.
+2. **Or** contact [Alba Web Studio](https://albawebstudio.com) with a subject line that mentions PsstLink security.
+
+Include, when you can:
+
+- What you found and the impact (who is affected, data or access at risk)
+- Steps to reproduce on a current deploy or `main`
+- Your environment (browser, `pnpm dev` vs `dev:cf`, etc.)
+- Whether you need coordinated disclosure or a timeline
+
+We aim to acknowledge reports within a few business days. Please do not include live secrets, production passphrases, or real user payloads — use redacted examples.
+
+### Bugs, features, and questions
+
+For non-security work — bugs, docs gaps, deploy pain, MCP behavior, or feature ideas — use a normal GitHub issue:
+
+1. Search [existing issues](https://github.com/albawebstudio/psstlink/issues) so we can consolidate duplicates.
+2. Open a [new issue](https://github.com/albawebstudio/psstlink/issues/new) with a clear title and:
+   - **What happened** vs **what you expected**
+   - Steps to reproduce (commands, routes, minimal payload if relevant — no real secrets)
+   - Version or commit, Node/pnpm versions, and whether you used `pnpm dev` or `pnpm dev:cf`
+3. For feature requests, describe the problem you are solving and any constraints (edge runtime, zero-account model, etc.).
+
+Privacy or terms questions can also go through GitHub, or via Alba Web Studio as noted on the [privacy](https://psstlink.com/privacy) and [terms](https://psstlink.com/terms) pages.
+
+## Color Scheme
+
+| Color Name    | Preview                                                                   |
+|---------------|---------------------------------------------------------------------------|
+| Tangaroa     | ![#021b44](https://img.shields.io/badge/-021b44-021b44?style=flat-square) |
+| Amber  | ![#fdc000](https://img.shields.io/badge/-fdc000-fdc000?style=flat-square) |

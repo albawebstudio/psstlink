@@ -72,89 +72,105 @@ async function copyConfig() {
 </script>
 
 <template>
-  <div class="space-y-10">
-    <div class="space-y-3 text-center sm:text-left">
-      <p class="text-sm font-semibold uppercase tracking-wide text-indigo-electric">
-        For humans with helpful robots
-      </p>
-      <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">
-        Teach your assistant to psst.
-      </h1>
-      <p class="text-ink-muted">
-        PsstLink speaks
-        <a
-          href="https://modelcontextprotocol.io"
-          class="font-medium text-indigo-electric underline decoration-indigo-electric/30 underline-offset-2 hover:decoration-indigo-electric"
-          target="_blank"
-          rel="noopener noreferrer"
-        >MCP</a>
-        — so Cursor, Claude Desktop, and other connector-happy tools can create
-        one-time secret links for you. No more pasting passwords into the chat
-        window like it’s a group DM from 2009.
-      </p>
-    </div>
-
-    <section
-      class="space-y-4 rounded-2xl border-2 border-ink bg-white p-6 shadow-[4px_4px_0_0_#16161D]"
-    >
-      <h2 class="text-lg font-bold">
-        Where to point it
-      </h2>
-      <p class="text-sm text-ink-muted">
-        Streamable HTTP, stateless, living at:
-      </p>
-      <p
-        class="break-all rounded-lg border-2 border-ink/15 bg-canvas px-3 py-3 font-mono text-sm"
+  <div class="space-y-14 lg:space-y-16">
+    <section class="grid gap-10 lg:grid-cols-2 lg:items-center">
+      <div class="space-y-4 text-center lg:text-left">
+        <p class="eyebrow">
+          For humans with helpful robots
+        </p>
+        <h1 class="text-4xl font-extrabold tracking-tight sm:text-5xl">
+          Teach your assistant to psst.
+        </h1>
+        <p class="text-lg text-ink-muted">
+          PsstLink speaks
+          <a
+            href="https://modelcontextprotocol.io"
+            class="link-accent"
+            target="_blank"
+            rel="noopener noreferrer"
+          >MCP</a>
+          — so Cursor, Claude Desktop, and other connector-happy tools can create
+          one-time secret links for you. No more pasting passwords into the chat
+          window like it’s a group DM from 2009.
+        </p>
+      </div>
+      <motion-state-panel
+        tone="muted"
+        title="Robots welcome"
       >
-        {{ mcpEndpoint }}
-      </p>
-      <p class="text-sm text-ink-muted">
-        That URL is the machine door. This page is the friendly sign on it.
-      </p>
+        <div class="flex items-center gap-4">
+          <brand-logo
+            variant="square"
+            alt="PsstLink MCP"
+            :width="56"
+            :height="56"
+            img-class="h-14 w-14 shrink-0 rounded-2xl border-2 border-ink/10 shadow-brutal-sm"
+          />
+          <p class="text-sm text-ink-muted">
+            Point your client at <code class="font-mono text-xs">/mcp</code> —
+            streamable HTTP, stateless, same crypto as the website.
+          </p>
+        </div>
+      </motion-state-panel>
     </section>
 
-    <section
-      class="space-y-4 rounded-2xl border-2 border-ink bg-white p-6 shadow-[4px_4px_0_0_#16161D]"
-    >
-      <h2 class="text-lg font-bold">
-        Plug it in
-      </h2>
-      <p class="text-sm text-ink-muted">
-        In your MCP / connector settings, add something like this (names may
-        vary by app):
-      </p>
-      <pre
-        class="overflow-x-auto rounded-lg border-2 border-ink/15 bg-canvas p-4 font-mono text-xs leading-relaxed sm:text-sm"
-      >{{ connectorJson }}</pre>
-      <button
-        type="button"
-        class="rounded-lg border-2 border-ink bg-flame px-5 py-2.5 font-bold text-white shadow-[2px_2px_0_0_#16161D] transition hover:bg-flame-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-electric"
-        @click="copyConfig"
-      >
-        {{ copied ? 'Copied!' : 'Copy config snippet' }}
-      </button>
-      <p class="text-xs text-ink-muted">
-        Local dev with
-        <code class="rounded bg-canvas px-1 py-0.5 font-mono">pnpm dev:cf</code>?
-        Swap the URL for your Wrangler port (often
-        <code class="rounded bg-canvas px-1 py-0.5 font-mono">http://localhost:8788/mcp</code>).
-      </p>
+    <section class="grid gap-6 lg:grid-cols-2">
+      <div class="card space-y-4">
+        <h2 class="text-lg font-bold">
+          Where to point it
+        </h2>
+        <p class="text-sm text-ink-muted">
+          Streamable HTTP, stateless, living at:
+        </p>
+        <p
+          class="break-all rounded-xl border-2 border-primary-950/12 bg-surface-muted px-3 py-3 font-mono text-sm"
+        >
+          {{ mcpEndpoint }}
+        </p>
+        <p class="text-sm text-ink-muted">
+          That URL is the machine door. This page is the friendly sign on it.
+        </p>
+      </div>
+
+      <div class="card space-y-4">
+        <h2 class="text-lg font-bold">
+          Plug it in
+        </h2>
+        <p class="text-sm text-ink-muted">
+          In your MCP / connector settings, add something like this (names may
+          vary by app):
+        </p>
+        <pre
+          class="max-h-48 overflow-x-auto overflow-y-auto rounded-xl border-2 border-primary-950/12 bg-surface-muted p-4 font-mono text-xs leading-relaxed sm:text-sm"
+        >{{ connectorJson }}</pre>
+        <button
+          type="button"
+          class="btn-primary"
+          @click="copyConfig"
+        >
+          {{ copied ? 'Copied!' : 'Copy config snippet' }}
+        </button>
+        <p class="text-xs text-ink-muted">
+          Local dev with
+          <code class="rounded bg-surface-muted px-1 py-0.5 font-mono ring-1 ring-primary-950/10">pnpm dev:cf</code>?
+          Swap the URL for your Wrangler port (often
+          <code class="rounded bg-surface-muted px-1 py-0.5 font-mono ring-1 ring-primary-950/10">http://localhost:8788/mcp</code>).
+        </p>
+      </div>
     </section>
 
-    <section
-      class="space-y-4 rounded-2xl border-2 border-ink bg-white p-6 shadow-[4px_4px_0_0_#16161D]"
-    >
+    <section class="card space-y-5">
       <h2 class="text-lg font-bold">
         What your assistant can do
       </h2>
-      <ul class="space-y-3">
+      <ul class="grid gap-4 sm:grid-cols-2">
         <li
           v-for="tool in tools"
           :key="tool.name"
-          class="rounded-lg border border-ink/10 bg-canvas/80 px-4 py-3"
+          class="rounded-xl border-2 border-primary-950/8 bg-surface-muted/60 p-4 transition hover:border-primary-950/15"
         >
-          <code class="font-mono text-sm font-semibold text-indigo-electric">{{ tool.name }}</code>
-          <p class="mt-1 text-sm text-ink-muted">
+          <code class="font-mono text-sm font-semibold text-accent">{{ tool.name }}</code>
+          <p class="mt-2 text-sm text-ink-muted">
             {{ tool.blurb }}
           </p>
         </li>
@@ -169,22 +185,20 @@ async function copyConfig() {
       </p>
     </section>
 
-    <section
-      class="space-y-4 rounded-2xl border-2 border-dashed border-ink/25 bg-canvas/50 p-6"
-    >
+    <section class="card-muted space-y-4">
       <h2 class="text-lg font-bold">
         Things to say out loud
       </h2>
       <p class="text-sm text-ink-muted">
         Once connected, try prompts like:
       </p>
-      <ul class="list-inside list-disc space-y-2 text-sm">
+      <ul class="grid gap-3 sm:grid-cols-3">
         <li
           v-for="(prompt, i) in examplePrompts"
           :key="i"
-          class="text-ink-muted marker:text-flame"
+          class="rounded-xl border border-primary-950/10 bg-surface px-4 py-3 text-sm italic text-ink-muted"
         >
-          <span class="italic">&ldquo;{{ prompt }}&rdquo;</span>
+          &ldquo;{{ prompt }}&rdquo;
         </li>
       </ul>
       <p class="text-sm text-ink-muted">
@@ -196,7 +210,7 @@ async function copyConfig() {
     <div class="flex flex-wrap gap-3">
       <NuxtLink
         to="/"
-        class="rounded-lg border-2 border-ink bg-white px-5 py-2.5 font-semibold shadow-[2px_2px_0_0_#16161D] transition hover:bg-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame"
+        class="btn-secondary"
       >
         Back to the whisper factory
       </NuxtLink>

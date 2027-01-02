@@ -7,14 +7,14 @@ import {
   generateLinkKey,
 } from '../../shared/crypto/client-crypto'
 import type { PsstlinkEnv } from '../../types/cloudflare-env'
-import { burnSlipRecord } from '../utils/burnSlipRecord'
-import { createSlipRecord } from '../utils/createSlipRecord'
-import { fetchSlipMeta } from '../utils/slipMeta'
+import { burnSecretRecord } from '../utils/burnSecretRecord'
+import { createSecretRecord } from '../utils/createSecretRecord'
+import { fetchSecretMeta } from '../utils/secretMeta'
 import {
   DEFAULT_EXPIRATION,
-  SLIP_EXPIRATION_SECONDS,
-  type SlipExpirationPreset,
-} from '../utils/slips'
+  SECRET_EXPIRATION_SECONDS,
+  type SecretExpirationPreset,
+} from '../utils/secrets'
 import { generateStrongPassword } from './generate-password'
 import { buildPsstShareUrl, parsePsstLinkInput } from './psstlink-url'
 import {
@@ -28,8 +28,8 @@ export interface PsstlinkMcpDeps {
 }
 
 const EXPIRATION_ENUM = Object.keys(
-  SLIP_EXPIRATION_SECONDS,
-) as readonly SlipExpirationPreset[]
+  SECRET_EXPIRATION_SECONDS,
+) as readonly SecretExpirationPreset[]
 
 const expirationSchema = z._default(z.enum(EXPIRATION_ENUM), DEFAULT_EXPIRATION)
 
@@ -88,7 +88,7 @@ export function createPsstlinkMcpServer(deps: PsstlinkMcpDeps): McpServer {
         passphrase || undefined,
       )
 
-      const { id, expiresAt } = await createSlipRecord(deps.env, {
+      const { id, expiresAt } = await createSecretRecord(deps.env, {
         ciphertext: encrypted.ciphertext,
         clientIv: encrypted.clientIv,
         kdfSalt: encrypted.kdfSalt,
@@ -125,16 +125,16 @@ export function createPsstlinkMcpServer(deps: PsstlinkMcpDeps): McpServer {
       description:
         'See whether a PsstLink still exists, when it expires, and if a passphrase is required—without opening or destroying the secret.',
       inputSchema: {
-        linkOrSlipId: z.string(),
+        linkOrSecretId: z.string(),
       },
     },
-    async ({ linkOrSlipId }) => {
-      const parsed = parsePsstLinkInput(linkOrSlipId)
+    async ({ linkOrSecretId }) => {
+      const parsed = parsePsstLinkInput(linkOrSecretId)
       if (!parsed) {
-        return textResult('Could not parse link or slip id.')
+        return textResult('Could not parse link or secret id.')
       }
 
-      const meta = await fetchSlipMeta(deps.env, parsed.slipId)
+      const meta = await fetchSecretMeta(deps.env, parsed.secretId)
       if (!meta.ok) {
         const msg =
           meta.reason === 'expired'
@@ -145,7 +145,7 @@ export function createPsstlinkMcpServer(deps: PsstlinkMcpDeps): McpServer {
 
       return textResult(
         [
-          `Slip id: ${parsed.slipId}`,
+          `Secret id: ${parsed.secretId}`,
           `Active: yes`,
           `Expires (UTC): ${new Date(meta.expiresAt * 1000).toISOString()}`,
           `Passphrase required: ${meta.requiresPassphrase ? 'yes' : 'no'}`,
@@ -159,29 +159,29 @@ export function createPsstlinkMcpServer(deps: PsstlinkMcpDeps): McpServer {
     {
       title: 'Open one-time secret link',
       description:
-        'Retrieve and permanently destroy a one-time secret. Requires the full URL (including #fragment) or slip id plus linkKey. This burns the link—only use when the user is the intended recipient.',
+        'Retrieve and permanently destroy a one-time secret. Requires the full URL (including #fragment) or secret id plus linkKey. This burns the link—only use when the user is the intended recipient.',
       inputSchema: {
-        linkOrSlipId: z.string(),
+        linkOrSecretId: z.string(),
         linkKey: z.optional(z.string()),
         passphrase: z.optional(z.string()),
       },
     },
-    async ({ linkOrSlipId, linkKey, passphrase }) => {
-      const parsed = parsePsstLinkInput(linkOrSlipId)
+    async ({ linkOrSecretId, linkKey, passphrase }) => {
+      const parsed = parsePsstLinkInput(linkOrSecretId)
       if (!parsed) {
-        return textResult('Could not parse link or slip id.')
+        return textResult('Could not parse link or secret id.')
       }
 
       const resolvedLinkKey = parsed.linkKey ?? linkKey
       if (!resolvedLinkKey) {
         return textResult(
-          'Missing link key. Provide the full URL with #fragment or pass linkKey alongside the slip id.',
+          'Missing link key. Provide the full URL with #fragment or pass linkKey alongside the secret id.',
         )
       }
 
       let passphraseVerifier: string | undefined
       if (passphrase) {
-        const meta = await fetchSlipMeta(deps.env, parsed.slipId)
+        const meta = await fetchSecretMeta(deps.env, parsed.secretId)
         if (!meta.ok) {
           return textResult(
             meta.reason === 'expired'
@@ -196,9 +196,9 @@ export function createPsstlinkMcpServer(deps: PsstlinkMcpDeps): McpServer {
         )
       }
 
-      const burned = await burnSlipRecord(
+      const burned = await burnSecretRecord(
         deps.env,
-        parsed.slipId,
+        parsed.secretId,
         passphraseVerifier,
       )
 

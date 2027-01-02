@@ -52,6 +52,13 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: 'en' },
+      script: [
+        {
+          key: 'color-scheme-init',
+          innerHTML: `(function(){try{var k='psstlink-color-scheme';var s=localStorage.getItem(k);var d=s==='dark'||(s!=='light'&&(s==='system'||!s)&&window.matchMedia('(prefers-color-scheme: dark)').matches);var r=document.documentElement;r.classList.toggle('dark',d);r.style.colorScheme=d?'dark':'light';}catch(e){}})();`,
+          type: 'text/javascript',
+        },
+      ],
       meta: [
         { name: 'robots', content: 'noindex, nofollow' },
         {

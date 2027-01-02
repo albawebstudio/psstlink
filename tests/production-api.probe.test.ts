@@ -8,12 +8,12 @@ import {
  * Opt-in probe against production; skipped in CI unless RUN_PRODUCTION_PROBE=1.
  */
 describe.skipIf(!process.env.RUN_PRODUCTION_PROBE)(
-  'production /api/slips',
+  'production /api/secrets',
   () => {
-    it('creates a slip when D1 schema is present', async () => {
+    it('creates a secret when D1 schema is present', async () => {
       const linkKey = generateLinkKey()
       const enc = await encryptSecretForUpload('probe-secret', linkKey)
-      const res = await fetch('https://psstlink.com/api/slips', {
+      const res = await fetch('https://psstlink.com/api/secrets', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

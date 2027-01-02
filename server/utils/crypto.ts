@@ -25,11 +25,11 @@ function pepperToBytes(pepper: string): Uint8Array {
 
 async function deriveServerAesKey(
   pepper: string,
-  slipId: string,
+  secretId: string,
   info: string,
 ): Promise<CryptoKey> {
   const pepperBytes = pepperToBytes(pepper)
-  const slipIdBytes = utf8ToBytes(slipId)
+  const secretIdBytes = utf8ToBytes(secretId)
   const infoBytes = utf8ToBytes(info)
 
   const baseKey = await crypto.subtle.importKey(
@@ -44,7 +44,7 @@ async function deriveServerAesKey(
     {
       name: 'HKDF',
       hash: 'SHA-256',
-      salt: slipIdBytes,
+      salt: secretIdBytes,
       info: infoBytes,
     },
     baseKey,
@@ -78,12 +78,12 @@ export interface EnvelopeEncryptResult {
 
 export async function envelopeEncryptPayload(
   clientCiphertext: Uint8Array,
-  slipId: string,
+  secretId: string,
   pepper: string,
 ): Promise<EnvelopeEncryptResult> {
-  const key = await deriveServerAesKey(pepper, slipId, SERVER_ENVELOPE_INFO)
+  const key = await deriveServerAesKey(pepper, secretId, SERVER_ENVELOPE_INFO)
   const iv = randomBytes(12)
-  const aad = utf8ToBytes(slipId)
+  const aad = utf8ToBytes(secretId)
   const cipherBuf = await crypto.subtle.encrypt(
     { name: 'AES-GCM', iv, additionalData: aad },
     key,
@@ -98,13 +98,13 @@ export async function envelopeEncryptPayload(
 export async function envelopeDecryptPayload(
   encryptedPayload: string,
   serverIv: string,
-  slipId: string,
+  secretId: string,
   pepper: string,
 ): Promise<Uint8Array> {
-  const key = await deriveServerAesKey(pepper, slipId, SERVER_ENVELOPE_INFO)
+  const key = await deriveServerAesKey(pepper, secretId, SERVER_ENVELOPE_INFO)
   const iv = base64UrlToBytes(serverIv)
   const cipherBytes = base64UrlToBytes(encryptedPayload)
-  const aad = utf8ToBytes(slipId)
+  const aad = utf8ToBytes(secretId)
   const plainBuf = await crypto.subtle.decrypt(
     { name: 'AES-GCM', iv, additionalData: aad },
     key,
@@ -120,7 +120,7 @@ export interface StoredVerifierResult {
 
 export async function envelopeEncryptPassphraseVerifier(
   passphraseVerifierB64: string,
-  slipId: string,
+  secretId: string,
   pepper: string,
 ): Promise<StoredVerifierResult> {
   const verifierBytes = base64UrlToBytes(passphraseVerifierB64)
@@ -132,9 +132,9 @@ export async function envelopeEncryptPassphraseVerifier(
   const digest = new Uint8Array(digestBuf)
   const payload = concatBytes(hashSalt, digest)
 
-  const key = await deriveServerAesKey(pepper, slipId, SERVER_VERIFIER_INFO)
+  const key = await deriveServerAesKey(pepper, secretId, SERVER_VERIFIER_INFO)
   const iv = randomBytes(12)
-  const aad = utf8ToBytes(`${slipId}:verifier`)
+  const aad = utf8ToBytes(`${secretId}:verifier`)
   const cipherBuf = await crypto.subtle.encrypt(
     { name: 'AES-GCM', iv, additionalData: aad },
     key,
@@ -151,13 +151,13 @@ export async function verifyPassphraseVerifier(
   passphraseVerifierB64: string,
   encryptedPassphraseVerifier: string,
   verifierIv: string,
-  slipId: string,
+  secretId: string,
   pepper: string,
 ): Promise<boolean> {
-  const key = await deriveServerAesKey(pepper, slipId, SERVER_VERIFIER_INFO)
+  const key = await deriveServerAesKey(pepper, secretId, SERVER_VERIFIER_INFO)
   const iv = base64UrlToBytes(verifierIv)
   const cipherBytes = base64UrlToBytes(encryptedPassphraseVerifier)
-  const aad = utf8ToBytes(`${slipId}:verifier`)
+  const aad = utf8ToBytes(`${secretId}:verifier`)
 
   let payload: Uint8Array
   try {

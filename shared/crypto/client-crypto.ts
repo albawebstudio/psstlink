@@ -5,7 +5,7 @@ import {
   PASSPHRASE_VERIFIER_BYTES,
   PBKDF2_ENCRYPT_INFO,
   PBKDF2_VERIFIER_INFO,
-  SLIP_ID_BYTES,
+  SECRET_ID_BYTES,
 } from './constants'
 import { pbkdf2Sha256 } from './pbkdf2'
 import {
@@ -61,8 +61,8 @@ export function generateLinkKey(): string {
   return bytesToBase64Url(randomBytes(LINK_KEY_BYTES))
 }
 
-export function generateSlipId(): string {
-  return bytesToBase64Url(randomBytes(SLIP_ID_BYTES))
+export function generateSecretId(): string {
+  return bytesToBase64Url(randomBytes(SECRET_ID_BYTES))
 }
 
 export function generateKdfSalt(): string {

@@ -3,9 +3,9 @@ import { generateStrongPassword } from '../server/mcp/generate-password'
 import { buildPsstShareUrl, parsePsstLinkInput } from '../server/mcp/psstlink-url'
 
 describe('parsePsstLinkInput', () => {
-  it('parses slip id alone', () => {
+  it('parses secret id alone', () => {
     expect(parsePsstLinkInput('V9xK2mQp8LnR4tWz')).toEqual({
-      slipId: 'V9xK2mQp8LnR4tWz',
+      secretId: 'V9xK2mQp8LnR4tWz',
     })
   })
 
@@ -15,7 +15,7 @@ describe('parsePsstLinkInput', () => {
         'https://psstlink.com/s/AbCdEfGhIjKlMnOp#linkKeyBase64url',
       ),
     ).toEqual({
-      slipId: 'AbCdEfGhIjKlMnOp',
+      secretId: 'AbCdEfGhIjKlMnOp',
       linkKey: 'linkKeyBase64url',
     })
   })
@@ -29,11 +29,11 @@ describe('parsePsstLinkInput', () => {
 
 describe('buildPsstShareUrl', () => {
   it('builds canonical share URLs', () => {
-    expect(buildPsstShareUrl('https://psstlink.com', 'slipId1234567890', 'key')).toBe(
-      'https://psstlink.com/s/slipId1234567890#key',
+    expect(buildPsstShareUrl('https://psstlink.com', 'secretId1234567890', 'key')).toBe(
+      'https://psstlink.com/s/secretId1234567890#key',
     )
-    expect(buildPsstShareUrl('https://psstlink.com/', 'slipId1234567890', 'key')).toBe(
-      'https://psstlink.com/s/slipId1234567890#key',
+    expect(buildPsstShareUrl('https://psstlink.com/', 'secretId1234567890', 'key')).toBe(
+      'https://psstlink.com/s/secretId1234567890#key',
     )
   })
 })

@@ -1,7 +1,7 @@
-import { createSlipRecord } from '../../utils/createSlipRecord'
-import { getCloudflareEnv } from '../../utils/slips'
+import { createSecretRecord } from '../../utils/createSecretRecord'
+import { getCloudflareEnv } from '../../utils/secrets'
 
-interface CreateSlipBody {
+interface CreateSecretBody {
   ciphertext?: string
   clientIv?: string
   kdfSalt?: string
@@ -10,7 +10,7 @@ interface CreateSlipBody {
 }
 
 export default defineEventHandler(async (event) => {
-  const body = await readBody<CreateSlipBody>(event)
+  const body = await readBody<CreateSecretBody>(event)
   const { ciphertext, clientIv, kdfSalt, passphraseVerifier } = body ?? {}
 
   if (
@@ -33,7 +33,7 @@ export default defineEventHandler(async (event) => {
 
   const env = getCloudflareEnv(event)
 
-  return createSlipRecord(env, {
+  return createSecretRecord(env, {
     ciphertext,
     clientIv,
     kdfSalt,

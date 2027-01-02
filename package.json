@@ -11,9 +11,9 @@
     "postinstall": "nuxt prepare",
     "test": "vitest run",
     "test:watch": "vitest",
-    "db:migrate:local": "wrangler d1 migrations apply burnslip --local",
-    "db:migrate:remote": "wrangler d1 migrations apply burnslip --remote",
-    "deploy:pages": "nuxt build && wrangler d1 migrations apply burnslip --remote && wrangler pages deploy dist --project-name=burnslip",
+    "db:migrate:local": "wrangler d1 migrations apply psst --local",
+    "db:migrate:remote": "wrangler d1 migrations apply psst --remote",
+    "deploy:pages": "nuxt build && wrangler d1 migrations apply psst --remote && wrangler pages deploy dist --project-name=burnslip",
     "deploy:cleanup": "wrangler deploy -c workers/cleanup-expired/wrangler.cleanup.jsonc"
   },
   "dependencies": {

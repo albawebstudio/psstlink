@@ -1,9 +1,9 @@
-import { burnSlipRecord } from '../../../utils/burnSlipRecord'
+import { burnSecretRecord } from '../../../utils/burnSecretRecord'
 import {
-  assertValidSlipId,
+  assertValidSecretId,
   getCloudflareEnv,
-  slipNotFound,
-} from '../../../utils/slips'
+  secretNotFound,
+} from '../../../utils/secrets'
 
 interface BurnBody {
   passphraseVerifier?: string
@@ -18,20 +18,20 @@ function mapBurnFailure(reason: 'not_found' | 'expired' | 'unauthorized' | 'gone
     case 'expired':
     case 'not_found':
     default:
-      slipNotFound()
+      secretNotFound()
   }
 }
 
 export default defineEventHandler(async (event) => {
   const id = getRouterParam(event, 'id')
   if (!id) {
-    slipNotFound()
+    secretNotFound()
   }
-  assertValidSlipId(id)
+  assertValidSecretId(id)
 
   const env = getCloudflareEnv(event)
   const body = await readBody<BurnBody>(event).catch(() => ({}))
-  const result = await burnSlipRecord(env, id, body?.passphraseVerifier)
+  const result = await burnSecretRecord(env, id, body?.passphraseVerifier)
 
   if (!result.ok) {
     mapBurnFailure(result.reason)

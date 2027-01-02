@@ -14,8 +14,8 @@ import {
 import {
   DEFAULT_EXPIRATION,
   MAX_CIPHERTEXT_BYTES,
-  SLIP_EXPIRATION_SECONDS,
-} from '../server/utils/slips'
+  SECRET_EXPIRATION_SECONDS,
+} from '../server/utils/secrets'
 
 const TEST_PEPPER =
   '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef'
@@ -78,34 +78,34 @@ describe('client crypto roundtrip', () => {
 })
 
 describe('server envelope', () => {
-  it('roundtrips payload with slip-bound AAD', async () => {
-    const slipId = 'V9xK2mQp8LnR4tWz'
+  it('roundtrips payload with secret-bound AAD', async () => {
+    const secretId = 'V9xK2mQp8LnR4tWz'
     const payload = new TextEncoder().encode('client-ciphertext-bytes')
     const wrapped = await envelopeEncryptPayload(
       payload,
-      slipId,
+      secretId,
       TEST_PEPPER,
     )
     const opened = await envelopeDecryptPayload(
       wrapped.encryptedPayload,
       wrapped.serverIv,
-      slipId,
+      secretId,
       TEST_PEPPER,
     )
     expect(opened).toEqual(payload)
   })
 
-  it('fails when slip id does not match', async () => {
+  it('fails when secret id does not match', async () => {
     const wrapped = await envelopeEncryptPayload(
       new Uint8Array([1, 2, 3]),
-      'slip-a',
+      'secret-a',
       TEST_PEPPER,
     )
     await expect(
       envelopeDecryptPayload(
         wrapped.encryptedPayload,
         wrapped.serverIv,
-        'slip-b',
+        'secret-b',
         TEST_PEPPER,
       ),
     ).rejects.toThrow()
@@ -114,18 +114,18 @@ describe('server envelope', () => {
 
 describe('passphrase verifier envelope', () => {
   it('accepts matching verifier and rejects mismatch', async () => {
-    const slipId = 'AbCdEfGhIjKlMnOp'
+    const secretId = 'AbCdEfGhIjKlMnOp'
     const verifier = '7fK9pL2mQ8xR4vN1wZ6bY3cT5hJ0dG8sA2eF4uM9iO1'
     const stored = await envelopeEncryptPassphraseVerifier(
       verifier,
-      slipId,
+      secretId,
       TEST_PEPPER,
     )
     const ok = await verifyPassphraseVerifier(
       verifier,
       stored.encryptedPassphraseVerifier,
       stored.verifierIv,
-      slipId,
+      secretId,
       TEST_PEPPER,
     )
     expect(ok).toBe(true)
@@ -135,7 +135,7 @@ describe('passphrase verifier envelope', () => {
       wrongVerifier,
       stored.encryptedPassphraseVerifier,
       stored.verifierIv,
-      slipId,
+      secretId,
       TEST_PEPPER,
     )
     expect(bad).toBe(false)
@@ -144,12 +144,12 @@ describe('passphrase verifier envelope', () => {
 
 describe('TTL validation', () => {
   it('defines only the six allowed presets', () => {
-    expect(Object.keys(SLIP_EXPIRATION_SECONDS).sort()).toEqual(
+    expect(Object.keys(SECRET_EXPIRATION_SECONDS).sort()).toEqual(
       ['1d', '1h', '30m', '3d', '4h', '7d'].sort(),
     )
-    expect(SLIP_EXPIRATION_SECONDS['7d']).toBe(604_800)
+    expect(SECRET_EXPIRATION_SECONDS['7d']).toBe(604_800)
     expect(DEFAULT_EXPIRATION).toBe('1h')
-    expect(SLIP_EXPIRATION_SECONDS[DEFAULT_EXPIRATION]).toBe(3600)
+    expect(SECRET_EXPIRATION_SECONDS[DEFAULT_EXPIRATION]).toBe(3600)
   })
 
   it('caps ciphertext size at 64 KiB', () => {

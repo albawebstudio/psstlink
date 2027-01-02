@@ -1,22 +1,22 @@
-import { fetchSlipMeta } from '../../../utils/slipMeta'
+import { fetchSecretMeta } from '../../../utils/secretMeta'
 import {
-  assertValidSlipId,
+  assertValidSecretId,
   getCloudflareEnv,
-  slipNotFound,
-} from '../../../utils/slips'
+  secretNotFound,
+} from '../../../utils/secrets'
 
 export default defineEventHandler(async (event) => {
   const id = getRouterParam(event, 'id')
   if (!id) {
-    slipNotFound()
+    secretNotFound()
   }
-  assertValidSlipId(id)
+  assertValidSecretId(id)
 
   const env = getCloudflareEnv(event)
-  const meta = await fetchSlipMeta(env, id)
+  const meta = await fetchSecretMeta(env, id)
 
   if (!meta.ok) {
-    slipNotFound()
+    secretNotFound()
   }
 
   return {

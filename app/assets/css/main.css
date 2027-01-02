@@ -1,13 +1,145 @@
 @import 'tailwindcss';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
-  --color-flame: #ff4d2e;
-  --color-flame-dark: #e03d20;
-  --color-indigo-electric: #4338ca;
-  --color-indigo-muted: #6366f1;
-  --color-canvas: #fffdf9;
-  --color-ink: #16161d;
-  --color-ink-muted: #4b5563;
   --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --color-primary: var(--color-tangaroa);
+  --color-primary-50: var(--color-tangaroa-50);
+  --color-primary-100: var(--color-tangaroa-100);
+  --color-primary-200: var(--color-tangaroa-200);
+  --color-primary-300: var(--color-tangaroa-300);
+  --color-primary-400: var(--color-tangaroa-400);
+  --color-primary-500: var(--color-tangaroa-500);
+  --color-primary-600: var(--color-tangaroa-600);
+  --color-primary-700: var(--color-tangaroa-700);
+  --color-primary-800: var(--color-tangaroa-800);
+  --color-primary-900: var(--color-tangaroa-900);
+  --color-primary-950: var(--color-tangaroa-950);
+
+  --color-secondary: var(--color-amber);
+  --color-secondary-50: var(--color-amber-50);
+  --color-secondary-100: var(--color-amber-100);
+  --color-secondary-200: var(--color-amber-200);
+  --color-secondary-300: var(--color-amber-300);
+  --color-secondary-400: var(--color-amber-400);
+  --color-secondary-500: var(--color-amber-500);
+  --color-secondary-600: var(--color-amber-600);
+  --color-secondary-700: var(--color-amber-700);
+  --color-secondary-800: var(--color-amber-800);
+  --color-secondary-900: var(--color-amber-900);
+  --color-secondary-950: var(--color-amber-950);
+
+  --color-tangaroa: #021b44;
+  --color-tangaroa-50: #eaf6ff;
+  --color-tangaroa-100: #d0ebff;
+  --color-tangaroa-200: #aadcff;
+  --color-tangaroa-300: #70c9ff;
+  --color-tangaroa-400: #2eabff;
+  --color-tangaroa-500: #0087ff;
+  --color-tangaroa-600: #0076ff;
+  --color-tangaroa-700: #0069ff;
+  --color-tangaroa-800: #0055de;
+  --color-tangaroa-900: #0047ad;
+  --color-tangaroa-950: #021b44;
+
+  --color-amber: #fdc000;
+  --color-amber-50: #fffeea;
+  --color-amber-100: #fffbc5;
+  --color-amber-200: #fff785;
+  --color-amber-300: #ffec46;
+  --color-amber-400: #ffdd1b;
+  --color-amber-500: #fdc000;
+  --color-amber-600: #e29700;
+  --color-amber-700: #bb6a02;
+  --color-amber-800: #985108;
+  --color-amber-900: #7c430b;
+  --color-amber-950: #482300;
+
+  /* Semantic aliases (use these in templates) */
+  --color-surface: #ffffff;
+  --color-surface-muted: var(--color-primary-50);
+  --color-ink: var(--color-primary-950);
+  --color-ink-muted: var(--color-primary-800);
+  --color-accent: var(--color-primary-600);
+  --color-accent-soft: var(--color-primary-100);
+
+  --shadow-brutal: 4px 4px 0 0 var(--color-primary-950);
+  --shadow-brutal-sm: 2px 2px 0 0 var(--color-primary-950);
+  --shadow-brutal-md: 3px 3px 0 0 var(--color-primary-950);
+}
+
+.dark {
+  --color-surface: #0c1a30;
+  --color-surface-muted: #021b44;
+  --color-ink: var(--color-primary-50);
+  --color-ink-muted: var(--color-primary-200);
+  --color-accent: var(--color-primary-300);
+  --color-accent-soft: var(--color-primary-900);
+
+  --shadow-brutal: 4px 4px 0 0 var(--color-secondary-500);
+  --shadow-brutal-sm: 2px 2px 0 0 var(--color-secondary-500);
+  --shadow-brutal-md: 3px 3px 0 0 var(--color-secondary-500);
+
+  color-scheme: dark;
+}
+
+@layer components {
+  .link-accent {
+    @apply font-medium text-accent underline decoration-accent/35 underline-offset-2 transition hover:decoration-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-400 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-muted;
+  }
+
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-muted;
+  }
+
+  .card {
+    @apply rounded-2xl border-2 border-ink/12 bg-surface p-6 shadow-brutal transition duration-200;
+  }
+
+  .card-interactive {
+    @apply rounded-2xl border-2 border-ink/12 bg-surface p-6 shadow-brutal transition duration-200 hover:-translate-y-0.5 hover:border-ink/25 hover:shadow-[5px_5px_0_0_var(--color-secondary-500)];
+  }
+
+  .card-muted {
+    @apply rounded-2xl border-2 border-dashed border-ink/20 bg-surface-muted/80 p-6;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-xl border-2 border-ink bg-secondary-500 px-5 py-2.5 font-bold text-primary-950 shadow-brutal-sm transition hover:bg-secondary-400 hover:shadow-brutal-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-muted disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-xl border-2 border-ink bg-surface px-5 py-2.5 font-semibold text-ink shadow-brutal-sm transition hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-muted;
+  }
+
+  .nav-link {
+    @apply rounded-sm px-2 py-1.5 text-sm font-semibold text-ink-muted underline decoration-transparent underline-offset-4 transition hover:text-ink hover:decoration-ink/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-muted;
+  }
+
+  .nav-link-active {
+    @apply text-ink decoration-accent decoration-2;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border-2 border-ink/15 bg-surface-muted px-3 py-2.5 text-ink outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/25;
+  }
+
+  .section-pad {
+    @apply py-12 sm:py-16 lg:py-20;
+  }
+
+  .section-pad-tight {
+    @apply py-8 sm:py-10 lg:py-12;
+  }
+
+  .eyebrow {
+    @apply text-sm font-semibold uppercase tracking-wide text-accent;
+  }
+
+  .prose-muted {
+    @apply text-ink-muted;
+  }
 }

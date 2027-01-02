@@ -2,7 +2,7 @@ export const PBKDF2_ITERATIONS = 600_000
 export const LINK_KEY_BYTES = 32
 export const KDF_SALT_BYTES = 16
 export const GCM_IV_BYTES = 12
-export const SLIP_ID_BYTES = 16
+export const SECRET_ID_BYTES = 16
 export const VERIFIER_HASH_SALT_BYTES = 16
 export const PASSPHRASE_VERIFIER_BYTES = 32
 
